@@ -83,6 +83,18 @@ def test_null_rule_ignores_flagged_tcp():
     assert feed(e, [IP(src=ATK, dst=TGT) / TCP(sport=1, dport=80, flags="A")]) == []
 
 
+def test_fin_scan():
+    e = DPIEngine()
+    a = feed(e, [IP(src=ATK, dst=TGT) / TCP(sport=40000, dport=p, flags="F") for p in (22, 80)])
+    assert classes(a) == ["fin_scan"] and len(a) == 2
+
+
+def test_fin_rule_ignores_fin_ack():
+    """Normal TCP teardown uses FIN+ACK (0x11), not FIN-only (0x01)."""
+    e = DPIEngine()
+    assert feed(e, [IP(src=ATK, dst=TGT) / TCP(sport=1, dport=80, flags="FA")]) == []
+
+
 def http_post(body, path="/login"):
     req = (f"POST {path} HTTP/1.1\r\nHost: 10.0.2.1\r\n"
            f"Content-Type: application/x-www-form-urlencoded\r\n"

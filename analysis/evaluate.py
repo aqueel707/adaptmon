@@ -106,7 +106,8 @@ CLONE_REASON_COLS = ["head", "sample", "level", "hostpair"]
 # One attack phase = one class in one cycle; experiments/paper_run.py's
 # _SportAllocator gives each (generator, cycle) its own BLOCK of sports
 PHASE_SPORT_BASES = {"sqli": 56000, "syn_scan": 57000, "null_scan": 60000,
-                     "rate_spike": 63000}
+                     "fin_scan": 60500, "rate_spike": 63000, "ddos_flood": 65000,
+                     "slowloris": 66000}
 PHASE_SPORT_BLOCK = 20
 
 
@@ -469,9 +470,13 @@ def _confusion(df: pd.DataFrame) -> Dict:
     fp = int((~actual & predicted).sum())
     tn = int((~actual & ~predicted).sum())
     tpr, fpr = _rate(tp, tp + fn), _rate(fp, fp + tn)
+    prec = _rate(tp, tp + fp)
+    f1 = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) > 0 else float("nan")
     return {"tp": tp, "fn": fn, "fp": fp, "tn": tn,
             "tpr": tpr["rate"], "tpr_ci95": tpr["ci95"],
-            "fpr": fpr["rate"], "fpr_ci95": fpr["ci95"]}
+            "fpr": fpr["rate"], "fpr_ci95": fpr["ci95"],
+            "precision": prec["rate"], "precision_ci95": prec["ci95"],
+            "f1": f1}
 
 
 def _by_trigger(g: pd.DataFrame) -> Dict:
@@ -625,6 +630,37 @@ def evaluate_series(series_dir: str) -> Dict:
     return result
 
 
+def per_run_spread_table(result: Dict) -> str:
+    """Format the per-run metrics as a readable table with Clopper-Pearson CIs.
+    Addresses Reviewer Comment 7: per-run (not just pooled) CIs for TPR/FPR."""
+    if "per_run" not in result:
+        return ""
+    lines = []
+    hdr = (f"{'Run':<8} {'TPR':>6} {'TPR 95% CI':>16} "
+           f"{'FPR':>6} {'FPR 95% CI':>16} "
+           f"{'Prec':>6} {'F1':>6} {'Insp.Red.':>10}")
+    lines.append(hdr)
+    lines.append("-" * len(hdr))
+    for name, m in sorted(result["per_run"].items()):
+        if "error" in m:
+            lines.append(f"{name:<8} ERROR: {m['error']}")
+            continue
+        o = m["overall"]
+        ir = m.get("inspection", {}).get("inspection_reduction_packets", float("nan"))
+        lines.append(
+            f"{name:<8} {o['tpr']:>6.3f} [{o['tpr_ci95'][0]:.3f},{o['tpr_ci95'][1]:.3f}] "
+            f"{o['fpr']:>6.3f} [{o['fpr_ci95'][0]:.3f},{o['fpr_ci95'][1]:.3f}] "
+            f"{o['precision']:>6.3f} {o['f1']:>6.3f} {ir:>10.1%}")
+    pooled = result["overall"]
+    ir_p = result.get("inspection", {}).get("inspection_reduction_packets", float("nan"))
+    lines.append("-" * len(hdr))
+    lines.append(
+        f"{'pooled':<8} {pooled['tpr']:>6.3f} [{pooled['tpr_ci95'][0]:.3f},{pooled['tpr_ci95'][1]:.3f}] "
+        f"{pooled['fpr']:>6.3f} [{pooled['fpr_ci95'][0]:.3f},{pooled['fpr_ci95'][1]:.3f}] "
+        f"{pooled['precision']:>6.3f} {pooled['f1']:>6.3f} {ir_p:>10.1%}")
+    return "\n".join(lines)
+
+
 def _fmt_rate(r: Dict) -> str:
     return f"{r['k']}/{r['n']}={r['rate']:.2f} [{r['ci95'][0]:.2f},{r['ci95'][1]:.2f}]"
 
@@ -674,6 +710,9 @@ def main():
               f"attributed {da['attributed_share']:.1%}")
         for cls, m in result["per_attack_class"].items():
             pd_, td = m["packet_drops"], m["time_to_drop"]
+            if pd_ is None or td is None:
+                print(f"  {cls}: no drop data")
+                continue
             ph = td["per_phase_s"]
             ph_s = f", median {ph['median']:.2f}s" if ph.get("n") else ""
             print(f"  {cls}: dropped {pd_['packets_dropped']}/{pd_['packets_seen']} pkts "
@@ -684,6 +723,9 @@ def main():
     print(f"capacity: max {cap['max_pps']:.0f} pkt/s/switch, "
           f"{cap['windows_over_budget']} windows > {cap['budget_pps']}, "
           f"DPI kernel drops {cap['dpi_kernel_drops']}")
+    table = per_run_spread_table(result)
+    if table:
+        print(f"\nPer-run spread (Clopper-Pearson 95% CIs):\n{table}")
     print(f"-> {out_path}")
 
 

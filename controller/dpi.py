@@ -205,6 +205,11 @@ class DPIEngine:
                 a = self._confirm(rec, "null_scan", ts, cpu, {"tcp_flags": 0})
                 if a:
                     alerts.append(a)
+            # FIN scan: FIN flag only (no ACK, no SYN — normal teardown is FIN+ACK)
+            if flags == FIN:
+                a = self._confirm(rec, "fin_scan", ts, cpu, {"tcp_flags": FIN})
+                if a:
+                    alerts.append(a)
             # SYN scan (host-pair aggregate over a recent time window): aged
             # by elapsed time, not a lifetime counter -- otherwise one
             # ordinary TCP session to a host pair (SYN+ACK+data, mostly

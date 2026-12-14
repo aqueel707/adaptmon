@@ -55,6 +55,7 @@ import json
 import logging
 import os
 import random
+import shutil
 import signal
 import subprocess
 import sys
@@ -69,7 +70,7 @@ from topo.namespace_topo import NetworkNamespaceTopo, HOSTS                # noq
 from traffic.ground_truth import GroundTruthRecorder                      # noqa: E402
 from traffic.paper_traffic import (                                       # noqa: E402
     HttpServer, HttpBenign, HttpSqliAttack, Iperf3Benign, NmapScan,
-    RateSpikeAttack, SQLI_BODIES,
+    RateSpikeAttack, DdosFloodAttack, SlowlorisAttack, SQLI_BODIES,
 )
 
 logger = logging.getLogger(__name__)
@@ -87,7 +88,11 @@ PHASE_GAP_S     = 1.5   # >= one poll_interval, keeps phases in separate windows
 N_SCAN_PORTS    = 8
 SQLI_GAP_S      = 0.1
 RATE_SPIKE_S    = 5
+DDOS_FLOOD_S    = 5
+SLOWLORIS_S     = 10
+SLOWLORIS_CONNS = 10
 ATTACK_PHASES   = ["syn", "null", "sqli", "spike"]
+ALL_ATTACK_PHASES = ["syn", "null", "fin", "sqli", "spike", "ddos", "slowloris"]
 HTTP_JITTER     = 0.3
 
 FIXED_CYCLE = {   # the unseeded schedule runs A and B used
@@ -101,12 +106,16 @@ FIXED_CYCLE = {   # the unseeded schedule runs A and B used
 # Seeds
 # --------------------------------------------------------------------------
 
-def build_schedule(seed: Optional[int], n_cycles: int) -> Dict:
+def build_schedule(seed: Optional[int], n_cycles: int,
+                   attack_phases: Optional[List[str]] = None) -> Dict:
     """Everything a run's traffic varies by, as a pure function of the seed."""
+    phases = attack_phases if attack_phases is not None else ATTACK_PHASES
     if seed is None:
+        fixed = dict(FIXED_CYCLE)
+        fixed["order"] = list(phases)
         return {"seed": None, "warmup": {"iperf_mbps": 1.0, "http_interval": 1.5,
                                          "http_seed": None},
-                "cycles": [dict(FIXED_CYCLE) for _ in range(n_cycles)]}
+                "cycles": [dict(fixed) for _ in range(n_cycles)]}
     rng = random.Random(seed)
     warmup = {"iperf_mbps": round(rng.uniform(1.0, 3.0), 2), "http_interval": 1.5,
               "http_seed": rng.randrange(2**31)}
@@ -114,7 +123,7 @@ def build_schedule(seed: Optional[int], n_cycles: int) -> Dict:
     for _ in range(n_cycles):
         cycles.append({
             "scan_ports": sorted(rng.sample(range(1, 1024), N_SCAN_PORTS)),
-            "order": rng.sample(ATTACK_PHASES, len(ATTACK_PHASES)),
+            "order": rng.sample(phases, len(phases)),
             "benign_s": round(rng.uniform(6.0, 10.0), 2),
             "iperf_mbps": round(rng.uniform(1.0, 3.0), 2),
             "http_seed": rng.randrange(2**31),
@@ -164,7 +173,8 @@ class _SportAllocator:
     # 55000 -- exactly what broke the first full run of this script).
     BLOCK = 20
     BASES = {"iperf3": 50000, "http_benign": 51000, "sqli": 56000,
-            "nmap_syn": 57000, "nmap_null": 60000, "rate_spike": 63000}
+            "nmap_syn": 57000, "nmap_null": 60000, "nmap_fin": 60500,
+            "rate_spike": 63000, "ddos": 65000, "slowloris": 66000}
 
     def __init__(self, cycle: int):
         self.cycle = cycle
@@ -173,7 +183,8 @@ class _SportAllocator:
         return self.BASES[generator] + self.cycle * self.BLOCK
 
 
-def run_cycle(gt: GroundTruthRecorder, cycle: int, plan: Dict, spike_pps: int) -> None:
+def run_cycle(gt: GroundTruthRecorder, cycle: int, plan: Dict,
+              spike_pps: int, ddos_pps: int = 500) -> None:
     sport = _SportAllocator(cycle)
     logger.info(f"-- cycle {cycle}: benign {plan['benign_s']}s, "
                 f"iperf3 {plan['iperf_mbps']}M; then {plan['order']} --")
@@ -192,12 +203,9 @@ def run_cycle(gt: GroundTruthRecorder, cycle: int, plan: Dict, spike_pps: int) -
     http_benign.stop()
 
     for phase in plan["order"]:
-        # Before every attack phase: let the previous phase's packets (incl.
-        # TCP teardown) clear the poll window, so each phase's host-pair
-        # window-local features are its own (controller/features.py)
         time.sleep(PHASE_GAP_S)
         logger.info(f"-- cycle {cycle}: {phase} --")
-        if phase in ("syn", "null"):
+        if phase in ("syn", "null", "fin"):
             NmapScan(gt, phase, H["h1"]["ns"], H["h1"]["ip"], H["h3"]["ip"],
                      ports=plan["scan_ports"], max_rate=500,
                      base_sport=sport[f"nmap_{phase}"]).run(timeout=20)
@@ -207,16 +215,36 @@ def run_cycle(gt: GroundTruthRecorder, cycle: int, plan: Dict, spike_pps: int) -
                                   bodies=[SQLI_BODIES[i] for i in plan["sqli_order"]])
             sqli.start()
             sqli.join(timeout=10)
-        else:
+        elif phase == "spike":
             spike = RateSpikeAttack(gt, H["h2"]["ns"], H["h2"]["ip"], H["h4"]["ip"],
                                     dport=9999, duration=RATE_SPIKE_S, rate=spike_pps,
                                     sport=sport["rate_spike"])
             spike.start()
             spike.wait(timeout=RATE_SPIKE_S + 5)
             spike.stop()
+        elif phase == "ddos":
+            ddos = DdosFloodAttack(
+                gt,
+                sources=[{"ns": H["h1"]["ns"], "ip": H["h1"]["ip"]},
+                         {"ns": H["h2"]["ns"], "ip": H["h2"]["ip"]}],
+                dst_ip=H["h3"]["ip"], dport=9998,
+                duration=DDOS_FLOOD_S, rate_per_source=ddos_pps,
+                base_sport=sport["ddos"])
+            ddos.start()
+            ddos.wait(timeout=DDOS_FLOOD_S + 5)
+            ddos.stop()
+        elif phase == "slowloris":
+            sl = SlowlorisAttack(gt, H["h2"]["ns"], H["h2"]["ip"], H["h4"]["ip"],
+                                 n_connections=SLOWLORIS_CONNS,
+                                 duration=SLOWLORIS_S,
+                                 base_sport=sport["slowloris"])
+            sl.start()
+            sl.wait(timeout=SLOWLORIS_S + 5)
+            sl.stop()
 
 
-def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int) -> Dict:
+def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int,
+             warmup_s: int = WARMUP_S, ddos_pps: int = 500) -> Dict:
     ensure_dirs([run_dir])
     n_cycles = len(schedule["cycles"])
     sw_log = os.path.join(run_dir, "switches")
@@ -234,17 +262,19 @@ def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int) ->
     with open(sw_cfg_path, "w") as f:
         json.dump(SWITCH_CONFIGS, f)
     config = {"seed": schedule["seed"], "n_cycles": n_cycles, "head_clone_n": head_clone_n,
-              "rate_spike_pps": spike_pps, "rate_spike_s": RATE_SPIKE_S,
-              "warmup_s": WARMUP_S, "phase_gap_s": PHASE_GAP_S, "sqli_gap_s": SQLI_GAP_S,
+              "rate_spike_pps": spike_pps, "ddos_pps_per_source": ddos_pps,
+              "rate_spike_s": RATE_SPIKE_S,
+              "warmup_s": warmup_s, "phase_gap_s": PHASE_GAP_S, "sqli_gap_s": SQLI_GAP_S,
               "nmap_max_rate": 500, "schedule": schedule}
     with open(os.path.join(run_dir, "run_config.json"), "w") as f:
         json.dump(config, f, indent=2)
 
     ctrl_out_dir = os.path.join(run_dir, "ctrl")
     ensure_dirs([ctrl_out_dir])
-    attack_at = time.time() + CTRL_STARTUP_S + WARMUP_S
-    est_cycle_s = 10 + 15 + RATE_SPIKE_S + 4 * PHASE_GAP_S   # rough safety net
-    total_s = CTRL_STARTUP_S + WARMUP_S + n_cycles * est_cycle_s + SETTLE_S + 60
+    attack_at = time.time() + CTRL_STARTUP_S + warmup_s
+    n_phases = len(schedule["cycles"][0]["order"]) if schedule["cycles"] else 4
+    est_cycle_s = 10 + 15 + RATE_SPIKE_S + n_phases * PHASE_GAP_S
+    total_s = CTRL_STARTUP_S + warmup_s + n_cycles * est_cycle_s + SETTLE_S + 60
 
     ctrl_cmd = [
         sys.executable, "-m", "controller.controller",
@@ -266,7 +296,7 @@ def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int) ->
         raise RuntimeError(f"controller exited early (code {ctrl_proc.returncode}); "
                            f"see {ctrl_stdout.name}")
 
-    logger.info(f"Warm-up: {WARMUP_S}s benign-only "
+    logger.info(f"Warm-up: {warmup_s}s benign-only "
                f"(train_until={attack_at:.0f}, now={time.time():.0f})")
     gt = GroundTruthRecorder()
     httpd = HttpServer(H["h4"]["ns"])
@@ -275,23 +305,23 @@ def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int) ->
     wu = schedule["warmup"]
     wu_rng = random.Random(wu["http_seed"]) if wu["http_seed"] is not None else None
     warmup_iperf = Iperf3Benign(gt, H["h1"]["ns"], H["h1"]["ip"], H["h3"]["ns"],
-                                H["h3"]["ip"], port=5201, duration=WARMUP_S,
+                                H["h3"]["ip"], port=5201, duration=warmup_s,
                                 bitrate=f"{wu['iperf_mbps']}M", cport=49000)
     warmup_http = HttpBenign(gt, H["h2"]["ns"], H["h2"]["ip"], H["h4"]["ip"],
-                             duration=WARMUP_S, interval=wu["http_interval"],
+                             duration=warmup_s, interval=wu["http_interval"],
                              base_sport=49100, rng=wu_rng,
                              interval_jitter=HTTP_JITTER if wu_rng else 0.0)
-    time.sleep(max(0.0, attack_at - time.time() - WARMUP_S))
+    time.sleep(max(0.0, attack_at - time.time() - warmup_s))
     warmup_iperf.start()
     warmup_http.start()
-    warmup_iperf.wait(timeout=WARMUP_S + 5)
+    warmup_iperf.wait(timeout=warmup_s + 5)
     warmup_iperf.stop()
     warmup_http.stop()
     time.sleep(max(0.0, attack_at - time.time()))
 
     logger.info(f"Attack phase: {n_cycles} cycles")
     for c, plan in enumerate(schedule["cycles"]):
-        run_cycle(gt, c, plan, spike_pps)
+        run_cycle(gt, c, plan, spike_pps, ddos_pps=ddos_pps)
 
     logger.info(f"Settling {SETTLE_S}s for the last confirmations/forced drops...")
     time.sleep(SETTLE_S)
@@ -319,7 +349,18 @@ def run_once(run_dir: str, schedule: Dict, head_clone_n: int, spike_pps: int) ->
     return summary
 
 
+def _check_dependencies() -> None:
+    missing = [cmd for cmd in ("iperf3", "nmap", "ip") if shutil.which(cmd) is None]
+    if missing:
+        raise SystemExit(
+            f"Required binaries not found: {', '.join(missing)}. "
+            f"Install with: sudo apt install "
+            + " ".join({"iperf3": "iperf3", "nmap": "nmap", "ip": "iproute2"}[m]
+                       for m in missing))
+
+
 def main():
+    _check_dependencies()
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", default=None, help="Series directory "
@@ -332,6 +373,14 @@ def main():
                    help="Recorded with the seeds in experiments/seeds_used.json")
     p.add_argument("--head-clone-n", type=int, default=3)
     p.add_argument("--rate-spike-pps", type=int, default=1000)
+    p.add_argument("--ddos-pps", type=int, default=500,
+                   help="Per-source rate for DDoS flood (pkt/s)")
+    p.add_argument("--warmup-s", type=int, default=WARMUP_S,
+                   help="Benign warm-up duration in seconds (default 30)")
+    p.add_argument("--attack-phases", type=str, default=None,
+                   help="Comma-separated attack phases to run per cycle "
+                        "(default: syn,null,sqli,spike). "
+                        "Available: syn,null,fin,sqli,spike,ddos,slowloris")
     p.add_argument("--verbose", action="store_true")
     args = p.parse_args()
 
@@ -341,22 +390,34 @@ def main():
         if len(seeds) != args.runs:
             raise SystemExit(f"--seeds has {len(seeds)} values for --runs {args.runs}")
 
+    attack_phases = None
+    if args.attack_phases:
+        attack_phases = [p.strip() for p in args.attack_phases.split(",")]
+        unknown = set(attack_phases) - set(ALL_ATTACK_PHASES)
+        if unknown:
+            raise SystemExit(f"Unknown attack phases: {unknown}. "
+                             f"Available: {ALL_ATTACK_PHASES}")
+
     series_dir = args.out or os.path.join(ROOT, "results", f"paper_{get_timestamp_str()}")
     ensure_dirs([series_dir])
     if args.seeds:
         register_seeds(seeds, args.purpose, series_dir)
     setup_logging(series_dir, log_file="paper_run.log",
                  level=logging.DEBUG if args.verbose else logging.INFO)
+    phases_label = ",".join(attack_phases) if attack_phases else ",".join(ATTACK_PHASES)
     logger.info(f"Series: {series_dir} ({args.runs} run(s) x {args.cycles} cycles), "
                 f"seeds={seeds}, purpose={args.purpose}, head_clone_n={args.head_clone_n}, "
-                f"rate_spike_pps={args.rate_spike_pps}")
+                f"rate_spike_pps={args.rate_spike_pps}, warmup_s={args.warmup_s}, "
+                f"attack_phases={phases_label}")
 
     for i, seed in enumerate(seeds, 1):
         run_dir = os.path.join(series_dir, f"run_{i:02d}")
         logger.info(f"=== run {i}/{args.runs} (seed {seed}) -> {run_dir} ===")
         try:
-            run_once(run_dir, build_schedule(seed, args.cycles), args.head_clone_n,
-                     args.rate_spike_pps)
+            run_once(run_dir,
+                     build_schedule(seed, args.cycles, attack_phases=attack_phases),
+                     args.head_clone_n, args.rate_spike_pps,
+                     warmup_s=args.warmup_s, ddos_pps=args.ddos_pps)
         except Exception:
             logger.exception(f"Run {i} failed")
         if i < args.runs:

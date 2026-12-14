@@ -72,7 +72,7 @@ CONFIRMATION_RETRY_WINDOWS = 10
 # section 6 of _poll() and _dpi_trigger()). force_drop() keeps its own
 # "dpi_confirmed:<class>" tag, since that is a second, distinct event on a
 # flow already at CLONE, not an escalation trigger by itself.
-SCAN_ATTACK_CLASSES = {"syn_scan", "null_scan"}
+SCAN_ATTACK_CLASSES = {"syn_scan", "null_scan", "fin_scan"}
 
 # Extra per-switch windows.csv columns from read_dp_counters_full(), next to
 # s<sid>_fwd/_cloned/_dropped (packets). ALL data-plane counter columns are
