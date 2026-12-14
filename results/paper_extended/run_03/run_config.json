@@ -1,0 +1,262 @@
+{
+  "seed": 1122334455,
+  "n_cycles": 8,
+  "head_clone_n": 3,
+  "rate_spike_pps": 1000,
+  "ddos_pps_per_source": 500,
+  "rate_spike_s": 5,
+  "warmup_s": 30,
+  "phase_gap_s": 1.5,
+  "sqli_gap_s": 0.1,
+  "nmap_max_rate": 500,
+  "schedule": {
+    "seed": 1122334455,
+    "warmup": {
+      "iperf_mbps": 1.86,
+      "http_interval": 1.5,
+      "http_seed": 745562774
+    },
+    "cycles": [
+      {
+        "scan_ports": [
+          26,
+          31,
+          109,
+          351,
+          734,
+          833,
+          834,
+          981
+        ],
+        "order": [
+          "spike",
+          "fin",
+          "sqli",
+          "ddos",
+          "null",
+          "slowloris",
+          "syn"
+        ],
+        "benign_s": 8.16,
+        "iperf_mbps": 1.15,
+        "http_seed": 1042270541,
+        "sqli_order": [
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          115,
+          442,
+          559,
+          842,
+          854,
+          941,
+          968,
+          1022
+        ],
+        "order": [
+          "null",
+          "ddos",
+          "spike",
+          "fin",
+          "syn",
+          "slowloris",
+          "sqli"
+        ],
+        "benign_s": 6.56,
+        "iperf_mbps": 2.63,
+        "http_seed": 1792280269,
+        "sqli_order": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          196,
+          280,
+          414,
+          502,
+          542,
+          779,
+          858,
+          860
+        ],
+        "order": [
+          "slowloris",
+          "null",
+          "sqli",
+          "ddos",
+          "fin",
+          "spike",
+          "syn"
+        ],
+        "benign_s": 8.11,
+        "iperf_mbps": 1.52,
+        "http_seed": 1954979013,
+        "sqli_order": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "scan_ports": [
+          18,
+          42,
+          377,
+          460,
+          566,
+          678,
+          794,
+          799
+        ],
+        "order": [
+          "ddos",
+          "slowloris",
+          "spike",
+          "sqli",
+          "syn",
+          "fin",
+          "null"
+        ],
+        "benign_s": 8.45,
+        "iperf_mbps": 2.14,
+        "http_seed": 1409014783,
+        "sqli_order": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          53,
+          140,
+          603,
+          623,
+          690,
+          798,
+          829,
+          932
+        ],
+        "order": [
+          "ddos",
+          "syn",
+          "spike",
+          "sqli",
+          "slowloris",
+          "null",
+          "fin"
+        ],
+        "benign_s": 9.66,
+        "iperf_mbps": 1.95,
+        "http_seed": 502405441,
+        "sqli_order": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          32,
+          52,
+          86,
+          87,
+          270,
+          386,
+          430,
+          545
+        ],
+        "order": [
+          "ddos",
+          "slowloris",
+          "sqli",
+          "null",
+          "fin",
+          "syn",
+          "spike"
+        ],
+        "benign_s": 9.04,
+        "iperf_mbps": 2.22,
+        "http_seed": 420287898,
+        "sqli_order": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "scan_ports": [
+          7,
+          17,
+          129,
+          130,
+          203,
+          326,
+          672,
+          752
+        ],
+        "order": [
+          "syn",
+          "slowloris",
+          "null",
+          "sqli",
+          "ddos",
+          "spike",
+          "fin"
+        ],
+        "benign_s": 9.28,
+        "iperf_mbps": 2.17,
+        "http_seed": 825216652,
+        "sqli_order": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "scan_ports": [
+          130,
+          133,
+          453,
+          828,
+          860,
+          931,
+          939,
+          1002
+        ],
+        "order": [
+          "slowloris",
+          "ddos",
+          "null",
+          "sqli",
+          "spike",
+          "syn",
+          "fin"
+        ],
+        "benign_s": 8.87,
+        "iperf_mbps": 2.55,
+        "http_seed": 697295455,
+        "sqli_order": [
+          0,
+          1,
+          3,
+          2
+        ]
+      }
+    ]
+  }
+}

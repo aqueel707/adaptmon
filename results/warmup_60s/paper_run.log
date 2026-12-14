@@ -1,0 +1,582 @@
+2026-12-08 22:24:43 [INFO] controller.utils: Logging to results/warmup_60s/paper_run.log
+2026-12-08 22:24:43 [INFO] __main__: Series: results/warmup_60s (5 run(s) x 8 cycles), seeds=[1906432948, 408465233, 2833361, 350120686, 460138223], purpose=final, head_clone_n=3, rate_spike_pps=1000, warmup_s=60, attack_phases=syn,null,sqli,spike
+2026-12-08 22:24:43 [INFO] __main__: === run 1/5 (seed 1906432948) -> results/warmup_60s/run_01 ===
+2026-12-08 22:24:43 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:24:43 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:24:43 [INFO] topo.namespace_topo: Building topology...
+2026-12-08 22:24:43 [INFO] topo.namespace_topo:   Namespace: adaptmon_h1 (10.0.1.1)
+2026-12-08 22:24:43 [INFO] topo.namespace_topo:   Namespace: adaptmon_h2 (10.0.1.2)
+2026-12-08 22:24:43 [INFO] topo.namespace_topo:   Namespace: adaptmon_h3 (10.0.2.1)
+2026-12-08 22:24:43 [INFO] topo.namespace_topo:   Namespace: adaptmon_h4 (10.0.2.2)
+2026-12-08 22:24:43 [INFO] topo.namespace_topo:   h1: 10.0.1.1 <--> am_s1p1 (s1 port 1)
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h2: 10.0.1.2 <--> am_s1p2 (s1 port 2)
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h3: 10.0.2.1 <--> am_s2p1 (s2 port 1)
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h4: 10.0.2.2 <--> am_s2p2 (s2 port 2)
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   Inter-switch: am_s1p3 <--> am_s2p3
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   s1 CPU port 255: am_s1cpu <--> am_s1dpi
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   s2 CPU port 255: am_s2cpu <--> am_s2dpi
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h1 ARP table: 10.0.1.2 dev am_h1 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.2 dev am_h1 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.2.1 dev am_h1 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h2 ARP table: 10.0.1.1 dev am_h2 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h2 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.2.1 dev am_h2 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h3 ARP table: 10.0.1.1 dev am_h3 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h3 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h3 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   h4 ARP table: 10.0.2.1 dev am_h4 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.1 dev am_h4 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.1.2 dev am_h4 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:24:44 [INFO] topo.namespace_topo: Topology built successfully
+2026-12-08 22:24:44 [INFO] topo.namespace_topo: Starting BMv2 switches...
+2026-12-08 22:24:44 [INFO] topo.namespace_topo:   s1: simple_switch --thrift-port 9090 --device-id 1 --notifications-addr ipc:///tmp/adaptmon-5847-s1-notifications.ipc --log-level warn -i 1@am_s1p1 -i 2@am_s1p2 -i 3@am_s1p3 -i 255@am_s1cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:24:46 [INFO] topo.namespace_topo:   s1: running (pid=6070, thrift=9090)
+2026-12-08 22:24:46 [INFO] topo.namespace_topo:   s2: simple_switch --thrift-port 9091 --device-id 2 --notifications-addr ipc:///tmp/adaptmon-5847-s2-notifications.ipc --log-level warn -i 1@am_s2p1 -i 2@am_s2p2 -i 3@am_s2p3 -i 255@am_s2cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:24:48 [INFO] topo.namespace_topo:   s2: running (pid=6083, thrift=9091)
+2026-12-08 22:24:49 [INFO] topo.namespace_topo: Installing forwarding rules...
+2026-12-08 22:24:49 [INFO] topo.namespace_topo:   s1: 4 rules installed
+2026-12-08 22:24:49 [INFO] topo.namespace_topo:   s2: 4 rules installed
+2026-12-08 22:24:53 [INFO] __main__: Warm-up: 60s benign-only (train_until=1796748954, now=1796748894)
+2026-12-08 22:25:53 [INFO] __main__: Attack phase: 8 cycles
+2026-12-08 22:25:53 [INFO] __main__: -- cycle 0: benign 8.82s, iperf3 1.12M; then ['spike', 'sqli', 'syn', 'null'] --
+2026-12-08 22:25:55 [INFO] __main__: -- cycle 0: spike --
+2026-12-08 22:26:02 [INFO] __main__: -- cycle 0: sqli --
+2026-12-08 22:26:02 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56000
+2026-12-08 22:26:02 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56001
+2026-12-08 22:26:02 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56002
+2026-12-08 22:26:02 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56003
+2026-12-08 22:26:04 [INFO] __main__: -- cycle 0: syn --
+2026-12-08 22:26:05 [INFO] __main__: -- cycle 0: null --
+2026-12-08 22:26:09 [INFO] __main__: -- cycle 1: benign 9.04s, iperf3 2.02M; then ['sqli', 'syn', 'null', 'spike'] --
+2026-12-08 22:26:11 [INFO] __main__: -- cycle 1: sqli --
+2026-12-08 22:26:11 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56020
+2026-12-08 22:26:11 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56021
+2026-12-08 22:26:11 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56022
+2026-12-08 22:26:11 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56023
+2026-12-08 22:26:13 [INFO] __main__: -- cycle 1: syn --
+2026-12-08 22:26:14 [INFO] __main__: -- cycle 1: null --
+2026-12-08 22:26:19 [INFO] __main__: -- cycle 1: spike --
+2026-12-08 22:26:24 [INFO] __main__: -- cycle 2: benign 9.26s, iperf3 1.69M; then ['syn', 'spike', 'null', 'sqli'] --
+2026-12-08 22:26:26 [INFO] __main__: -- cycle 2: syn --
+2026-12-08 22:26:28 [INFO] __main__: -- cycle 2: spike --
+2026-12-08 22:26:34 [INFO] __main__: -- cycle 2: null --
+2026-12-08 22:26:36 [INFO] __main__: -- cycle 2: sqli --
+2026-12-08 22:26:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56040
+2026-12-08 22:26:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56041
+2026-12-08 22:26:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56042
+2026-12-08 22:26:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56043
+2026-12-08 22:26:37 [INFO] __main__: -- cycle 3: benign 9.79s, iperf3 1.02M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:26:39 [INFO] __main__: -- cycle 3: null --
+2026-12-08 22:26:40 [INFO] __main__: -- cycle 3: sqli --
+2026-12-08 22:26:40 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56060
+2026-12-08 22:26:41 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56061
+2026-12-08 22:26:41 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56062
+2026-12-08 22:26:41 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56063
+2026-12-08 22:26:42 [INFO] __main__: -- cycle 3: syn --
+2026-12-08 22:26:44 [INFO] __main__: -- cycle 3: spike --
+2026-12-08 22:26:49 [INFO] __main__: -- cycle 4: benign 8.04s, iperf3 1.58M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:26:51 [INFO] __main__: -- cycle 4: null --
+2026-12-08 22:26:53 [INFO] __main__: -- cycle 4: sqli --
+2026-12-08 22:26:53 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56080
+2026-12-08 22:26:53 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56081
+2026-12-08 22:26:53 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56082
+2026-12-08 22:26:53 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56083
+2026-12-08 22:26:55 [INFO] __main__: -- cycle 4: syn --
+2026-12-08 22:26:57 [INFO] __main__: -- cycle 4: spike --
+2026-12-08 22:27:02 [INFO] __main__: -- cycle 5: benign 7.68s, iperf3 2.57M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:27:04 [INFO] __main__: -- cycle 5: null --
+2026-12-08 22:27:05 [INFO] __main__: -- cycle 5: sqli --
+2026-12-08 22:27:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56100
+2026-12-08 22:27:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56101
+2026-12-08 22:27:06 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56102
+2026-12-08 22:27:06 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56103
+2026-12-08 22:27:07 [INFO] __main__: -- cycle 5: syn --
+2026-12-08 22:27:09 [INFO] __main__: -- cycle 5: spike --
+2026-12-08 22:27:14 [INFO] __main__: -- cycle 6: benign 6.21s, iperf3 1.63M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:27:16 [INFO] __main__: -- cycle 6: null --
+2026-12-08 22:27:18 [INFO] __main__: -- cycle 6: sqli --
+2026-12-08 22:27:18 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56120
+2026-12-08 22:27:18 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56121
+2026-12-08 22:27:18 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56122
+2026-12-08 22:27:18 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56123
+2026-12-08 22:27:20 [INFO] __main__: -- cycle 6: syn --
+2026-12-08 22:27:24 [INFO] __main__: -- cycle 6: spike --
+2026-12-08 22:27:29 [INFO] __main__: -- cycle 7: benign 8.14s, iperf3 2.32M; then ['sqli', 'syn', 'spike', 'null'] --
+2026-12-08 22:27:32 [INFO] __main__: -- cycle 7: sqli --
+2026-12-08 22:27:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56140
+2026-12-08 22:27:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56141
+2026-12-08 22:27:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56142
+2026-12-08 22:27:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56143
+2026-12-08 22:27:34 [INFO] __main__: -- cycle 7: syn --
+2026-12-08 22:27:35 [INFO] __main__: -- cycle 7: spike --
+2026-12-08 22:27:42 [INFO] __main__: -- cycle 7: null --
+2026-12-08 22:27:42 [INFO] __main__: Settling 6s for the last confirmations/forced drops...
+2026-12-08 22:27:56 [INFO] topo.namespace_topo:   s1 stopped
+2026-12-08 22:27:59 [INFO] topo.namespace_topo:   s2 stopped
+2026-12-08 22:27:59 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:27:59 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:27:59 [INFO] __main__: Run complete: {'n_flows': 186, 'by_class': {'benign': 18, 'rate_spike': 8, 'sqli': 32, 'syn_scan': 64, 'null_scan': 64}}
+2026-12-08 22:28:04 [INFO] __main__: === run 2/5 (seed 408465233) -> results/warmup_60s/run_02 ===
+2026-12-08 22:28:04 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:28:05 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:28:05 [INFO] topo.namespace_topo: Building topology...
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   Namespace: adaptmon_h1 (10.0.1.1)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   Namespace: adaptmon_h2 (10.0.1.2)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   Namespace: adaptmon_h3 (10.0.2.1)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   Namespace: adaptmon_h4 (10.0.2.2)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   h1: 10.0.1.1 <--> am_s1p1 (s1 port 1)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   h2: 10.0.1.2 <--> am_s1p2 (s1 port 2)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   h3: 10.0.2.1 <--> am_s2p1 (s2 port 1)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   h4: 10.0.2.2 <--> am_s2p2 (s2 port 2)
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   Inter-switch: am_s1p3 <--> am_s2p3
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   s1 CPU port 255: am_s1cpu <--> am_s1dpi
+2026-12-08 22:28:05 [INFO] topo.namespace_topo:   s2 CPU port 255: am_s2cpu <--> am_s2dpi
+2026-12-08 22:28:06 [INFO] topo.namespace_topo:   h1 ARP table: 10.0.2.2 dev am_h1 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h1 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.1 dev am_h1 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:28:06 [INFO] topo.namespace_topo:   h2 ARP table: 10.0.2.1 dev am_h2 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.1 dev am_h2 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h2 lladdr 00:00:00:02:00:02 PERMANENT
+2026-12-08 22:28:06 [INFO] topo.namespace_topo:   h3 ARP table: 10.0.1.1 dev am_h3 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h3 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h3 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:28:06 [INFO] topo.namespace_topo:   h4 ARP table: 10.0.2.1 dev am_h4 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.1 dev am_h4 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.1.2 dev am_h4 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:28:06 [INFO] topo.namespace_topo: Topology built successfully
+2026-12-08 22:28:06 [INFO] topo.namespace_topo: Starting BMv2 switches...
+2026-12-08 22:28:06 [INFO] topo.namespace_topo:   s1: simple_switch --thrift-port 9090 --device-id 1 --notifications-addr ipc:///tmp/adaptmon-5847-s1-notifications.ipc --log-level warn -i 1@am_s1p1 -i 2@am_s1p2 -i 3@am_s1p3 -i 255@am_s1cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:28:08 [INFO] topo.namespace_topo:   s1: running (pid=6651, thrift=9090)
+2026-12-08 22:28:08 [INFO] topo.namespace_topo:   s2: simple_switch --thrift-port 9091 --device-id 2 --notifications-addr ipc:///tmp/adaptmon-5847-s2-notifications.ipc --log-level warn -i 1@am_s2p1 -i 2@am_s2p2 -i 3@am_s2p3 -i 255@am_s2cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:28:10 [INFO] topo.namespace_topo:   s2: running (pid=6664, thrift=9091)
+2026-12-08 22:28:11 [INFO] topo.namespace_topo: Installing forwarding rules...
+2026-12-08 22:28:11 [INFO] topo.namespace_topo:   s1: 4 rules installed
+2026-12-08 22:28:11 [INFO] topo.namespace_topo:   s2: 4 rules installed
+2026-12-08 22:28:15 [INFO] __main__: Warm-up: 60s benign-only (train_until=1796749155, now=1796749095)
+2026-12-08 22:29:15 [INFO] __main__: Attack phase: 8 cycles
+2026-12-08 22:29:15 [INFO] __main__: -- cycle 0: benign 8.25s, iperf3 1.14M; then ['sqli', 'spike', 'null', 'syn'] --
+2026-12-08 22:29:17 [INFO] __main__: -- cycle 0: sqli --
+2026-12-08 22:29:17 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56000
+2026-12-08 22:29:17 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56001
+2026-12-08 22:29:17 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56002
+2026-12-08 22:29:17 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56003
+2026-12-08 22:29:19 [INFO] __main__: -- cycle 0: spike --
+2026-12-08 22:29:25 [INFO] __main__: -- cycle 0: null --
+2026-12-08 22:29:27 [INFO] __main__: -- cycle 0: syn --
+2026-12-08 22:29:30 [INFO] __main__: -- cycle 1: benign 6.9s, iperf3 1.93M; then ['syn', 'null', 'spike', 'sqli'] --
+2026-12-08 22:29:32 [INFO] __main__: -- cycle 1: syn --
+2026-12-08 22:29:37 [INFO] __main__: -- cycle 1: null --
+2026-12-08 22:29:39 [INFO] __main__: -- cycle 1: spike --
+2026-12-08 22:29:45 [INFO] __main__: -- cycle 1: sqli --
+2026-12-08 22:29:45 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56020
+2026-12-08 22:29:45 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56021
+2026-12-08 22:29:46 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56022
+2026-12-08 22:29:46 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56023
+2026-12-08 22:29:46 [INFO] __main__: -- cycle 2: benign 8.75s, iperf3 1.32M; then ['syn', 'spike', 'sqli', 'null'] --
+2026-12-08 22:29:48 [INFO] __main__: -- cycle 2: syn --
+2026-12-08 22:29:49 [INFO] __main__: -- cycle 2: spike --
+2026-12-08 22:29:56 [INFO] __main__: -- cycle 2: sqli --
+2026-12-08 22:29:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56040
+2026-12-08 22:29:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56041
+2026-12-08 22:29:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56042
+2026-12-08 22:29:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56043
+2026-12-08 22:29:58 [INFO] __main__: -- cycle 2: null --
+2026-12-08 22:29:58 [INFO] __main__: -- cycle 3: benign 6.94s, iperf3 1.38M; then ['null', 'syn', 'sqli', 'spike'] --
+2026-12-08 22:30:00 [INFO] __main__: -- cycle 3: null --
+2026-12-08 22:30:05 [INFO] __main__: -- cycle 3: syn --
+2026-12-08 22:30:07 [INFO] __main__: -- cycle 3: sqli --
+2026-12-08 22:30:07 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56060
+2026-12-08 22:30:07 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56061
+2026-12-08 22:30:07 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56062
+2026-12-08 22:30:07 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56063
+2026-12-08 22:30:09 [INFO] __main__: -- cycle 3: spike --
+2026-12-08 22:30:14 [INFO] __main__: -- cycle 4: benign 6.71s, iperf3 1.12M; then ['sqli', 'null', 'syn', 'spike'] --
+2026-12-08 22:30:16 [INFO] __main__: -- cycle 4: sqli --
+2026-12-08 22:30:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56080
+2026-12-08 22:30:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56081
+2026-12-08 22:30:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56082
+2026-12-08 22:30:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56083
+2026-12-08 22:30:18 [INFO] __main__: -- cycle 4: null --
+2026-12-08 22:30:20 [INFO] __main__: -- cycle 4: syn --
+2026-12-08 22:30:23 [INFO] __main__: -- cycle 4: spike --
+2026-12-08 22:30:28 [INFO] __main__: -- cycle 5: benign 6.79s, iperf3 2.45M; then ['sqli', 'syn', 'null', 'spike'] --
+2026-12-08 22:30:30 [INFO] __main__: -- cycle 5: sqli --
+2026-12-08 22:30:30 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56100
+2026-12-08 22:30:31 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56101
+2026-12-08 22:30:31 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56102
+2026-12-08 22:30:31 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56103
+2026-12-08 22:30:32 [INFO] __main__: -- cycle 5: syn --
+2026-12-08 22:30:34 [INFO] __main__: -- cycle 5: null --
+2026-12-08 22:30:39 [INFO] __main__: -- cycle 5: spike --
+2026-12-08 22:30:44 [INFO] __main__: -- cycle 6: benign 9.01s, iperf3 1.91M; then ['syn', 'sqli', 'null', 'spike'] --
+2026-12-08 22:30:46 [INFO] __main__: -- cycle 6: syn --
+2026-12-08 22:30:47 [INFO] __main__: -- cycle 6: sqli --
+2026-12-08 22:30:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56120
+2026-12-08 22:30:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56121
+2026-12-08 22:30:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56122
+2026-12-08 22:30:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56123
+2026-12-08 22:30:50 [INFO] __main__: -- cycle 6: null --
+2026-12-08 22:30:51 [INFO] __main__: -- cycle 6: spike --
+2026-12-08 22:30:56 [INFO] __main__: -- cycle 7: benign 8.04s, iperf3 2.99M; then ['syn', 'null', 'sqli', 'spike'] --
+2026-12-08 22:30:58 [INFO] __main__: -- cycle 7: syn --
+2026-12-08 22:31:00 [INFO] __main__: -- cycle 7: null --
+2026-12-08 22:31:05 [INFO] __main__: -- cycle 7: sqli --
+2026-12-08 22:31:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56140
+2026-12-08 22:31:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56141
+2026-12-08 22:31:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56142
+2026-12-08 22:31:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56143
+2026-12-08 22:31:07 [INFO] __main__: -- cycle 7: spike --
+2026-12-08 22:31:12 [INFO] __main__: Settling 6s for the last confirmations/forced drops...
+2026-12-08 22:31:25 [INFO] topo.namespace_topo:   s1 stopped
+2026-12-08 22:31:28 [INFO] topo.namespace_topo:   s2 stopped
+2026-12-08 22:31:28 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:31:29 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:31:29 [INFO] __main__: Run complete: {'n_flows': 186, 'by_class': {'benign': 18, 'sqli': 32, 'rate_spike': 8, 'null_scan': 64, 'syn_scan': 64}}
+2026-12-08 22:31:34 [INFO] __main__: === run 3/5 (seed 2833361) -> results/warmup_60s/run_03 ===
+2026-12-08 22:31:34 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:31:35 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:31:35 [INFO] topo.namespace_topo: Building topology...
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   Namespace: adaptmon_h1 (10.0.1.1)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   Namespace: adaptmon_h2 (10.0.1.2)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   Namespace: adaptmon_h3 (10.0.2.1)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   Namespace: adaptmon_h4 (10.0.2.2)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h1: 10.0.1.1 <--> am_s1p1 (s1 port 1)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h2: 10.0.1.2 <--> am_s1p2 (s1 port 2)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h3: 10.0.2.1 <--> am_s2p1 (s2 port 1)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h4: 10.0.2.2 <--> am_s2p2 (s2 port 2)
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   Inter-switch: am_s1p3 <--> am_s2p3
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   s1 CPU port 255: am_s1cpu <--> am_s1dpi
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   s2 CPU port 255: am_s2cpu <--> am_s2dpi
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h1 ARP table: 10.0.2.1 dev am_h1 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.2.2 dev am_h1 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h1 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h2 ARP table: 10.0.2.2 dev am_h2 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.1 dev am_h2 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.1 dev am_h2 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h3 ARP table: 10.0.1.1 dev am_h3 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.1.2 dev am_h3 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.2 dev am_h3 lladdr 00:00:00:02:00:02 PERMANENT
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   h4 ARP table: 10.0.1.2 dev am_h4 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.1 dev am_h4 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.1 dev am_h4 lladdr 00:00:00:01:00:01 PERMANENT
+2026-12-08 22:31:35 [INFO] topo.namespace_topo: Topology built successfully
+2026-12-08 22:31:35 [INFO] topo.namespace_topo: Starting BMv2 switches...
+2026-12-08 22:31:35 [INFO] topo.namespace_topo:   s1: simple_switch --thrift-port 9090 --device-id 1 --notifications-addr ipc:///tmp/adaptmon-5847-s1-notifications.ipc --log-level warn -i 1@am_s1p1 -i 2@am_s1p2 -i 3@am_s1p3 -i 255@am_s1cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:31:37 [INFO] topo.namespace_topo:   s1: running (pid=7232, thrift=9090)
+2026-12-08 22:31:37 [INFO] topo.namespace_topo:   s2: simple_switch --thrift-port 9091 --device-id 2 --notifications-addr ipc:///tmp/adaptmon-5847-s2-notifications.ipc --log-level warn -i 1@am_s2p1 -i 2@am_s2p2 -i 3@am_s2p3 -i 255@am_s2cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:31:39 [INFO] topo.namespace_topo:   s2: running (pid=7245, thrift=9091)
+2026-12-08 22:31:40 [INFO] topo.namespace_topo: Installing forwarding rules...
+2026-12-08 22:31:40 [INFO] topo.namespace_topo:   s1: 4 rules installed
+2026-12-08 22:31:40 [INFO] topo.namespace_topo:   s2: 4 rules installed
+2026-12-08 22:31:44 [INFO] __main__: Warm-up: 60s benign-only (train_until=1796749365, now=1796749305)
+2026-12-08 22:32:44 [INFO] __main__: Attack phase: 8 cycles
+2026-12-08 22:32:44 [INFO] __main__: -- cycle 0: benign 7.7s, iperf3 2.77M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:32:46 [INFO] __main__: -- cycle 0: null --
+2026-12-08 22:32:48 [INFO] __main__: -- cycle 0: sqli --
+2026-12-08 22:32:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56000
+2026-12-08 22:32:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56001
+2026-12-08 22:32:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56002
+2026-12-08 22:32:49 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56003
+2026-12-08 22:32:50 [INFO] __main__: -- cycle 0: syn --
+2026-12-08 22:32:52 [INFO] __main__: -- cycle 0: spike --
+2026-12-08 22:32:57 [INFO] __main__: -- cycle 1: benign 6.79s, iperf3 1.28M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:32:59 [INFO] __main__: -- cycle 1: null --
+2026-12-08 22:33:01 [INFO] __main__: -- cycle 1: sqli --
+2026-12-08 22:33:01 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56020
+2026-12-08 22:33:01 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56021
+2026-12-08 22:33:01 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56022
+2026-12-08 22:33:01 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56023
+2026-12-08 22:33:03 [INFO] __main__: -- cycle 1: syn --
+2026-12-08 22:33:04 [INFO] __main__: -- cycle 1: spike --
+2026-12-08 22:33:09 [INFO] __main__: -- cycle 2: benign 8.21s, iperf3 1.53M; then ['sqli', 'syn', 'spike', 'null'] --
+2026-12-08 22:33:11 [INFO] __main__: -- cycle 2: sqli --
+2026-12-08 22:33:11 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56040
+2026-12-08 22:33:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56041
+2026-12-08 22:33:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56042
+2026-12-08 22:33:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56043
+2026-12-08 22:33:13 [INFO] __main__: -- cycle 2: syn --
+2026-12-08 22:33:15 [INFO] __main__: -- cycle 2: spike --
+2026-12-08 22:33:22 [INFO] __main__: -- cycle 2: null --
+2026-12-08 22:33:22 [INFO] __main__: -- cycle 3: benign 8.8s, iperf3 1.37M; then ['sqli', 'syn', 'null', 'spike'] --
+2026-12-08 22:33:24 [INFO] __main__: -- cycle 3: sqli --
+2026-12-08 22:33:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56060
+2026-12-08 22:33:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56061
+2026-12-08 22:33:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56062
+2026-12-08 22:33:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56063
+2026-12-08 22:33:26 [INFO] __main__: -- cycle 3: syn --
+2026-12-08 22:33:28 [INFO] __main__: -- cycle 3: null --
+2026-12-08 22:33:32 [INFO] __main__: -- cycle 3: spike --
+2026-12-08 22:33:37 [INFO] __main__: -- cycle 4: benign 8.31s, iperf3 2.91M; then ['sqli', 'null', 'spike', 'syn'] --
+2026-12-08 22:33:39 [INFO] __main__: -- cycle 4: sqli --
+2026-12-08 22:33:39 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56080
+2026-12-08 22:33:40 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56081
+2026-12-08 22:33:40 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56082
+2026-12-08 22:33:40 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56083
+2026-12-08 22:33:41 [INFO] __main__: -- cycle 4: null --
+2026-12-08 22:33:43 [INFO] __main__: -- cycle 4: spike --
+2026-12-08 22:33:50 [INFO] __main__: -- cycle 4: syn --
+2026-12-08 22:33:50 [INFO] __main__: -- cycle 5: benign 8.61s, iperf3 2.53M; then ['syn', 'null', 'spike', 'sqli'] --
+2026-12-08 22:33:52 [INFO] __main__: -- cycle 5: syn --
+2026-12-08 22:33:57 [INFO] __main__: -- cycle 5: null --
+2026-12-08 22:33:58 [INFO] __main__: -- cycle 5: spike --
+2026-12-08 22:34:05 [INFO] __main__: -- cycle 5: sqli --
+2026-12-08 22:34:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56100
+2026-12-08 22:34:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56101
+2026-12-08 22:34:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56102
+2026-12-08 22:34:05 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56103
+2026-12-08 22:34:05 [INFO] __main__: -- cycle 6: benign 7.53s, iperf3 2.07M; then ['spike', 'syn', 'sqli', 'null'] --
+2026-12-08 22:34:07 [INFO] __main__: -- cycle 6: spike --
+2026-12-08 22:34:14 [INFO] __main__: -- cycle 6: syn --
+2026-12-08 22:34:16 [INFO] __main__: -- cycle 6: sqli --
+2026-12-08 22:34:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56120
+2026-12-08 22:34:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56121
+2026-12-08 22:34:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56122
+2026-12-08 22:34:16 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56123
+2026-12-08 22:34:18 [INFO] __main__: -- cycle 6: null --
+2026-12-08 22:34:21 [INFO] __main__: -- cycle 7: benign 9.88s, iperf3 2.42M; then ['null', 'syn', 'sqli', 'spike'] --
+2026-12-08 22:34:23 [INFO] __main__: -- cycle 7: null --
+2026-12-08 22:34:25 [INFO] __main__: -- cycle 7: syn --
+2026-12-08 22:34:28 [INFO] __main__: -- cycle 7: sqli --
+2026-12-08 22:34:28 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56140
+2026-12-08 22:34:28 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56141
+2026-12-08 22:34:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56142
+2026-12-08 22:34:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56143
+2026-12-08 22:34:30 [INFO] __main__: -- cycle 7: spike --
+2026-12-08 22:34:35 [INFO] __main__: Settling 6s for the last confirmations/forced drops...
+2026-12-08 22:34:49 [INFO] topo.namespace_topo:   s1 stopped
+2026-12-08 22:34:52 [INFO] topo.namespace_topo:   s2 stopped
+2026-12-08 22:34:52 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:34:53 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:34:53 [INFO] __main__: Run complete: {'n_flows': 186, 'by_class': {'benign': 18, 'null_scan': 64, 'sqli': 32, 'syn_scan': 64, 'rate_spike': 8}}
+2026-12-08 22:34:58 [INFO] __main__: === run 4/5 (seed 350120686) -> results/warmup_60s/run_04 ===
+2026-12-08 22:34:58 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:34:58 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:34:58 [INFO] topo.namespace_topo: Building topology...
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   Namespace: adaptmon_h1 (10.0.1.1)
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   Namespace: adaptmon_h2 (10.0.1.2)
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   Namespace: adaptmon_h3 (10.0.2.1)
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   Namespace: adaptmon_h4 (10.0.2.2)
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   h1: 10.0.1.1 <--> am_s1p1 (s1 port 1)
+2026-12-08 22:34:58 [INFO] topo.namespace_topo:   h2: 10.0.1.2 <--> am_s1p2 (s1 port 2)
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h3: 10.0.2.1 <--> am_s2p1 (s2 port 1)
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h4: 10.0.2.2 <--> am_s2p2 (s2 port 2)
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   Inter-switch: am_s1p3 <--> am_s2p3
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   s1 CPU port 255: am_s1cpu <--> am_s1dpi
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   s2 CPU port 255: am_s2cpu <--> am_s2dpi
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h1 ARP table: 10.0.2.1 dev am_h1 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.2 dev am_h1 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.2 dev am_h1 lladdr 00:00:00:02:00:02 PERMANENT
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h2 ARP table: 10.0.1.1 dev am_h2 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h2 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.2.1 dev am_h2 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h3 ARP table: 10.0.1.1 dev am_h3 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.1.2 dev am_h3 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.2 dev am_h3 lladdr 00:00:00:02:00:02 PERMANENT
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   h4 ARP table: 10.0.1.1 dev am_h4 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.1.2 dev am_h4 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.1 dev am_h4 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:34:59 [INFO] topo.namespace_topo: Topology built successfully
+2026-12-08 22:34:59 [INFO] topo.namespace_topo: Starting BMv2 switches...
+2026-12-08 22:34:59 [INFO] topo.namespace_topo:   s1: simple_switch --thrift-port 9090 --device-id 1 --notifications-addr ipc:///tmp/adaptmon-5847-s1-notifications.ipc --log-level warn -i 1@am_s1p1 -i 2@am_s1p2 -i 3@am_s1p3 -i 255@am_s1cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:35:01 [INFO] topo.namespace_topo:   s1: running (pid=7813, thrift=9090)
+2026-12-08 22:35:01 [INFO] topo.namespace_topo:   s2: simple_switch --thrift-port 9091 --device-id 2 --notifications-addr ipc:///tmp/adaptmon-5847-s2-notifications.ipc --log-level warn -i 1@am_s2p1 -i 2@am_s2p2 -i 3@am_s2p3 -i 255@am_s2cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:35:03 [INFO] topo.namespace_topo:   s2: running (pid=7826, thrift=9091)
+2026-12-08 22:35:04 [INFO] topo.namespace_topo: Installing forwarding rules...
+2026-12-08 22:35:04 [INFO] topo.namespace_topo:   s1: 4 rules installed
+2026-12-08 22:35:04 [INFO] topo.namespace_topo:   s2: 4 rules installed
+2026-12-08 22:35:08 [INFO] __main__: Warm-up: 60s benign-only (train_until=1796749568, now=1796749508)
+2026-12-08 22:36:08 [INFO] __main__: Attack phase: 8 cycles
+2026-12-08 22:36:08 [INFO] __main__: -- cycle 0: benign 9.58s, iperf3 1.96M; then ['syn', 'sqli', 'null', 'spike'] --
+2026-12-08 22:36:10 [INFO] __main__: -- cycle 0: syn --
+2026-12-08 22:36:12 [INFO] __main__: -- cycle 0: sqli --
+2026-12-08 22:36:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56000
+2026-12-08 22:36:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56001
+2026-12-08 22:36:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56002
+2026-12-08 22:36:12 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56003
+2026-12-08 22:36:14 [INFO] __main__: -- cycle 0: null --
+2026-12-08 22:36:15 [INFO] __main__: -- cycle 0: spike --
+2026-12-08 22:36:20 [INFO] __main__: -- cycle 1: benign 6.1s, iperf3 1.05M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:36:23 [INFO] __main__: -- cycle 1: null --
+2026-12-08 22:36:24 [INFO] __main__: -- cycle 1: sqli --
+2026-12-08 22:36:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56020
+2026-12-08 22:36:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56021
+2026-12-08 22:36:25 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56022
+2026-12-08 22:36:25 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56023
+2026-12-08 22:36:26 [INFO] __main__: -- cycle 1: syn --
+2026-12-08 22:36:31 [INFO] __main__: -- cycle 1: spike --
+2026-12-08 22:36:36 [INFO] __main__: -- cycle 2: benign 7.28s, iperf3 2.6M; then ['syn', 'spike', 'null', 'sqli'] --
+2026-12-08 22:36:38 [INFO] __main__: -- cycle 2: syn --
+2026-12-08 22:36:40 [INFO] __main__: -- cycle 2: spike --
+2026-12-08 22:36:46 [INFO] __main__: -- cycle 2: null --
+2026-12-08 22:36:48 [INFO] __main__: -- cycle 2: sqli --
+2026-12-08 22:36:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56040
+2026-12-08 22:36:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56041
+2026-12-08 22:36:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56042
+2026-12-08 22:36:48 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56043
+2026-12-08 22:36:48 [INFO] __main__: -- cycle 3: benign 6.1s, iperf3 2.84M; then ['spike', 'null', 'sqli', 'syn'] --
+2026-12-08 22:36:50 [INFO] __main__: -- cycle 3: spike --
+2026-12-08 22:36:57 [INFO] __main__: -- cycle 3: null --
+2026-12-08 22:36:59 [INFO] __main__: -- cycle 3: sqli --
+2026-12-08 22:36:59 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56060
+2026-12-08 22:36:59 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56061
+2026-12-08 22:36:59 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56062
+2026-12-08 22:36:59 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56063
+2026-12-08 22:37:01 [INFO] __main__: -- cycle 3: syn --
+2026-12-08 22:37:01 [INFO] __main__: -- cycle 4: benign 6.18s, iperf3 1.81M; then ['spike', 'sqli', 'null', 'syn'] --
+2026-12-08 22:37:03 [INFO] __main__: -- cycle 4: spike --
+2026-12-08 22:37:09 [INFO] __main__: -- cycle 4: sqli --
+2026-12-08 22:37:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56080
+2026-12-08 22:37:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56081
+2026-12-08 22:37:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56082
+2026-12-08 22:37:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56083
+2026-12-08 22:37:12 [INFO] __main__: -- cycle 4: null --
+2026-12-08 22:37:13 [INFO] __main__: -- cycle 4: syn --
+2026-12-08 22:37:16 [INFO] __main__: -- cycle 5: benign 8.51s, iperf3 1.94M; then ['null', 'spike', 'syn', 'sqli'] --
+2026-12-08 22:37:18 [INFO] __main__: -- cycle 5: null --
+2026-12-08 22:37:23 [INFO] __main__: -- cycle 5: spike --
+2026-12-08 22:37:30 [INFO] __main__: -- cycle 5: syn --
+2026-12-08 22:37:31 [INFO] __main__: -- cycle 5: sqli --
+2026-12-08 22:37:31 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56100
+2026-12-08 22:37:31 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56101
+2026-12-08 22:37:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56102
+2026-12-08 22:37:32 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56103
+2026-12-08 22:37:32 [INFO] __main__: -- cycle 6: benign 9.19s, iperf3 1.08M; then ['null', 'sqli', 'syn', 'spike'] --
+2026-12-08 22:37:34 [INFO] __main__: -- cycle 6: null --
+2026-12-08 22:37:36 [INFO] __main__: -- cycle 6: sqli --
+2026-12-08 22:37:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56120
+2026-12-08 22:37:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56121
+2026-12-08 22:37:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56122
+2026-12-08 22:37:36 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56123
+2026-12-08 22:37:38 [INFO] __main__: -- cycle 6: syn --
+2026-12-08 22:37:42 [INFO] __main__: -- cycle 6: spike --
+2026-12-08 22:37:47 [INFO] __main__: -- cycle 7: benign 6.3s, iperf3 2.29M; then ['spike', 'sqli', 'null', 'syn'] --
+2026-12-08 22:37:49 [INFO] __main__: -- cycle 7: spike --
+2026-12-08 22:37:56 [INFO] __main__: -- cycle 7: sqli --
+2026-12-08 22:37:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56140
+2026-12-08 22:37:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56141
+2026-12-08 22:37:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56142
+2026-12-08 22:37:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56143
+2026-12-08 22:37:58 [INFO] __main__: -- cycle 7: null --
+2026-12-08 22:38:00 [INFO] __main__: -- cycle 7: syn --
+2026-12-08 22:38:02 [INFO] __main__: Settling 6s for the last confirmations/forced drops...
+2026-12-08 22:38:15 [INFO] topo.namespace_topo:   s1 stopped
+2026-12-08 22:38:18 [INFO] topo.namespace_topo:   s2 stopped
+2026-12-08 22:38:18 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:38:19 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:38:19 [INFO] __main__: Run complete: {'n_flows': 186, 'by_class': {'benign': 18, 'syn_scan': 64, 'sqli': 32, 'null_scan': 64, 'rate_spike': 8}}
+2026-12-08 22:38:24 [INFO] __main__: === run 5/5 (seed 460138223) -> results/warmup_60s/run_05 ===
+2026-12-08 22:38:24 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:38:25 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:38:25 [INFO] topo.namespace_topo: Building topology...
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   Namespace: adaptmon_h1 (10.0.1.1)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   Namespace: adaptmon_h2 (10.0.1.2)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   Namespace: adaptmon_h3 (10.0.2.1)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   Namespace: adaptmon_h4 (10.0.2.2)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h1: 10.0.1.1 <--> am_s1p1 (s1 port 1)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h2: 10.0.1.2 <--> am_s1p2 (s1 port 2)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h3: 10.0.2.1 <--> am_s2p1 (s2 port 1)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h4: 10.0.2.2 <--> am_s2p2 (s2 port 2)
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   Inter-switch: am_s1p3 <--> am_s2p3
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   s1 CPU port 255: am_s1cpu <--> am_s1dpi
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   s2 CPU port 255: am_s2cpu <--> am_s2dpi
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h1 ARP table: 10.0.2.2 dev am_h1 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h1 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.1 dev am_h1 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h2 ARP table: 10.0.2.2 dev am_h2 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.1 dev am_h2 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.1 dev am_h2 lladdr 00:00:00:02:00:01 PERMANENT
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h3 ARP table: 10.0.1.1 dev am_h3 lladdr 00:00:00:01:00:01 PERMANENT
+10.0.2.2 dev am_h3 lladdr 00:00:00:02:00:02 PERMANENT
+10.0.1.2 dev am_h3 lladdr 00:00:00:01:00:02 PERMANENT
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   h4 ARP table: 10.0.1.2 dev am_h4 lladdr 00:00:00:01:00:02 PERMANENT
+10.0.2.1 dev am_h4 lladdr 00:00:00:02:00:01 PERMANENT
+10.0.1.1 dev am_h4 lladdr 00:00:00:01:00:01 PERMANENT
+2026-12-08 22:38:25 [INFO] topo.namespace_topo: Topology built successfully
+2026-12-08 22:38:25 [INFO] topo.namespace_topo: Starting BMv2 switches...
+2026-12-08 22:38:25 [INFO] topo.namespace_topo:   s1: simple_switch --thrift-port 9090 --device-id 1 --notifications-addr ipc:///tmp/adaptmon-5847-s1-notifications.ipc --log-level warn -i 1@am_s1p1 -i 2@am_s1p2 -i 3@am_s1p3 -i 255@am_s1cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:38:27 [INFO] topo.namespace_topo:   s1: running (pid=8394, thrift=9090)
+2026-12-08 22:38:27 [INFO] topo.namespace_topo:   s2: simple_switch --thrift-port 9091 --device-id 2 --notifications-addr ipc:///tmp/adaptmon-5847-s2-notifications.ipc --log-level warn -i 1@am_s2p1 -i 2@am_s2p2 -i 3@am_s2p3 -i 255@am_s2cpu /home/adaptmon/Desktop/adaptmon/p4/build/adaptmon.json
+2026-12-08 22:38:29 [INFO] topo.namespace_topo:   s2: running (pid=8407, thrift=9091)
+2026-12-08 22:38:30 [INFO] topo.namespace_topo: Installing forwarding rules...
+2026-12-08 22:38:30 [INFO] topo.namespace_topo:   s1: 4 rules installed
+2026-12-08 22:38:31 [INFO] topo.namespace_topo:   s2: 4 rules installed
+2026-12-08 22:38:35 [INFO] __main__: Warm-up: 60s benign-only (train_until=1796749775, now=1796749715)
+2026-12-08 22:39:35 [INFO] __main__: Attack phase: 8 cycles
+2026-12-08 22:39:35 [INFO] __main__: -- cycle 0: benign 9.75s, iperf3 1.44M; then ['sqli', 'null', 'spike', 'syn'] --
+2026-12-08 22:39:37 [INFO] __main__: -- cycle 0: sqli --
+2026-12-08 22:39:37 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56000
+2026-12-08 22:39:37 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56001
+2026-12-08 22:39:37 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56002
+2026-12-08 22:39:37 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56003
+2026-12-08 22:39:39 [INFO] __main__: -- cycle 0: null --
+2026-12-08 22:39:40 [INFO] __main__: -- cycle 0: spike --
+2026-12-08 22:39:47 [INFO] __main__: -- cycle 0: syn --
+2026-12-08 22:39:47 [INFO] __main__: -- cycle 1: benign 7.11s, iperf3 2.58M; then ['spike', 'sqli', 'syn', 'null'] --
+2026-12-08 22:39:49 [INFO] __main__: -- cycle 1: spike --
+2026-12-08 22:39:56 [INFO] __main__: -- cycle 1: sqli --
+2026-12-08 22:39:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56020
+2026-12-08 22:39:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56021
+2026-12-08 22:39:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56022
+2026-12-08 22:39:56 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56023
+2026-12-08 22:39:58 [INFO] __main__: -- cycle 1: syn --
+2026-12-08 22:39:59 [INFO] __main__: -- cycle 1: null --
+2026-12-08 22:40:03 [INFO] __main__: -- cycle 2: benign 9.28s, iperf3 1.28M; then ['null', 'syn', 'sqli', 'spike'] --
+2026-12-08 22:40:05 [INFO] __main__: -- cycle 2: null --
+2026-12-08 22:40:06 [INFO] __main__: -- cycle 2: syn --
+2026-12-08 22:40:10 [INFO] __main__: -- cycle 2: sqli --
+2026-12-08 22:40:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56040
+2026-12-08 22:40:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56041
+2026-12-08 22:40:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56042
+2026-12-08 22:40:10 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56043
+2026-12-08 22:40:12 [INFO] __main__: -- cycle 2: spike --
+2026-12-08 22:40:17 [INFO] __main__: -- cycle 3: benign 7.66s, iperf3 2.37M; then ['syn', 'spike', 'null', 'sqli'] --
+2026-12-08 22:40:19 [INFO] __main__: -- cycle 3: syn --
+2026-12-08 22:40:21 [INFO] __main__: -- cycle 3: spike --
+2026-12-08 22:40:27 [INFO] __main__: -- cycle 3: null --
+2026-12-08 22:40:29 [INFO] __main__: -- cycle 3: sqli --
+2026-12-08 22:40:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56060
+2026-12-08 22:40:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56061
+2026-12-08 22:40:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56062
+2026-12-08 22:40:29 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56063
+2026-12-08 22:40:29 [INFO] __main__: -- cycle 4: benign 7.91s, iperf3 2.78M; then ['syn', 'null', 'sqli', 'spike'] --
+2026-12-08 22:40:31 [INFO] __main__: -- cycle 4: syn --
+2026-12-08 22:40:33 [INFO] __main__: -- cycle 4: null --
+2026-12-08 22:40:38 [INFO] __main__: -- cycle 4: sqli --
+2026-12-08 22:40:38 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56080
+2026-12-08 22:40:38 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56081
+2026-12-08 22:40:38 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56082
+2026-12-08 22:40:38 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56083
+2026-12-08 22:40:40 [INFO] __main__: -- cycle 4: spike --
+2026-12-08 22:40:45 [INFO] __main__: -- cycle 5: benign 7.22s, iperf3 1.57M; then ['sqli', 'null', 'syn', 'spike'] --
+2026-12-08 22:40:47 [INFO] __main__: -- cycle 5: sqli --
+2026-12-08 22:40:47 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56100
+2026-12-08 22:40:47 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56101
+2026-12-08 22:40:47 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56102
+2026-12-08 22:40:47 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56103
+2026-12-08 22:40:49 [INFO] __main__: -- cycle 5: null --
+2026-12-08 22:40:51 [INFO] __main__: -- cycle 5: syn --
+2026-12-08 22:40:54 [INFO] __main__: -- cycle 5: spike --
+2026-12-08 22:40:59 [INFO] __main__: -- cycle 6: benign 8.48s, iperf3 2.86M; then ['null', 'syn', 'spike', 'sqli'] --
+2026-12-08 22:41:02 [INFO] __main__: -- cycle 6: null --
+2026-12-08 22:41:03 [INFO] __main__: -- cycle 6: syn --
+2026-12-08 22:41:07 [INFO] __main__: -- cycle 6: spike --
+2026-12-08 22:41:13 [INFO] __main__: -- cycle 6: sqli --
+2026-12-08 22:41:13 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56120
+2026-12-08 22:41:14 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56121
+2026-12-08 22:41:14 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56122
+2026-12-08 22:41:14 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56123
+2026-12-08 22:41:14 [INFO] __main__: -- cycle 7: benign 7.39s, iperf3 2.14M; then ['spike', 'null', 'sqli', 'syn'] --
+2026-12-08 22:41:16 [INFO] __main__: -- cycle 7: spike --
+2026-12-08 22:41:23 [INFO] __main__: -- cycle 7: null --
+2026-12-08 22:41:24 [INFO] __main__: -- cycle 7: sqli --
+2026-12-08 22:41:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=union_select sport=56140
+2026-12-08 22:41:24 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=or_1_eq_1 sport=56141
+2026-12-08 22:41:25 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_dashes sport=56142
+2026-12-08 22:41:25 [INFO] traffic.paper_traffic: SQLi POST sent: pattern=sql_comment_block sport=56143
+2026-12-08 22:41:26 [INFO] __main__: -- cycle 7: syn --
+2026-12-08 22:41:26 [INFO] __main__: Settling 6s for the last confirmations/forced drops...
+2026-12-08 22:41:40 [INFO] topo.namespace_topo:   s1 stopped
+2026-12-08 22:41:43 [INFO] topo.namespace_topo:   s2 stopped
+2026-12-08 22:41:43 [INFO] topo.namespace_topo: Tearing down previous topology...
+2026-12-08 22:41:44 [INFO] topo.namespace_topo: Teardown complete
+2026-12-08 22:41:44 [INFO] __main__: Run complete: {'n_flows': 186, 'by_class': {'benign': 18, 'sqli': 32, 'null_scan': 64, 'rate_spike': 8, 'syn_scan': 64}}

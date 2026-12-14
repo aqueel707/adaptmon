@@ -1,0 +1,4 @@
+/home/adaptmon/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+DPI sniffing on {'am_s1dpi': 1, 'am_s2dpi': 2}
+DPI stopped: {'clones': 6771, 'short': 0, 'non_ip': 0, 'tcp': 1220, 'udp': 5413, 'other_l4': 138, 'http_payload_pkts': 82, 'confirmed': 400, 'clones_by_reason': {'4': 1364, '3': 2986, '2': 2405, '1': 16}}

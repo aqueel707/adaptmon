@@ -1,0 +1,518 @@
+2026-12-08 21:50:28 [INFO] controller.utils: Logging to results/warmup_15s/run_02/ctrl/controller.log
+2026-12-08 21:50:28 [INFO] __main__: AdaptMon Controller starting (run_id=20261208_215028, out_dir=results/warmup_15s/run_02/ctrl)
+2026-12-08 21:50:28 [INFO] __main__: DPI started (pid=756) on 1:am_s1dpi,2:am_s2dpi
+2026-12-08 21:50:28 [INFO] controller.dataplane: DataPlaneManager initialized with 2 switches
+2026-12-08 21:50:28 [INFO] __main__: Waiting for switches to come up...
+2026-12-08 21:50:28 [INFO] controller.dataplane: All switches are alive
+2026-12-08 21:50:28 [INFO] __main__: S1: mirroring session 100 -> CPU port 255 configured
+2026-12-08 21:50:28 [INFO] __main__: S2: mirroring session 100 -> CPU port 255 configured
+2026-12-08 21:50:28 [INFO] controller.monitor: Decision A: score -> level thresholds are per-model warm-up percentiles (MONITOR < p5, CLONE < p1); DROP is never set from a score -- only by DPI. Any DPI confirmation forces the flow to DROP (5-tuple drop rule) and, for a scan class, its source (source-IP drop rule). The z-score trigger of the earlier switch-global design is removed.
+2026-12-08 21:50:28 [INFO] controller.monitor: Decision B: a second IsolationForest scores host-pair aggregates ['new_flows', 'distinct_dst_ports', 'syn_only_ratio', 'pkt_count']; a pair escalating to CLONE installs a src-IP clone rule (every packet from that source is cloned from then on).
+2026-12-08 21:50:28 [INFO] controller.monitor: Decision C: data-plane adaptive sampling (NORMAL 1-in-64, MONITOR 1-in-8, CLONE/DROP every packet); the entropy feature is payload byte entropy from sampled clones (payload_sampled) when available this window, else flow-distribution entropy (flow_distribution).
+2026-12-08 21:50:28 [INFO] controller.monitor: Flow features=['pkt_count', 'byte_count', 'duration_s', 'pkt_rate', 'mean_pkt_size', 'entropy'], hysteresis up=2 / down=3 windows, train_until=1796746846.7017286
+2026-12-08 21:50:28 [INFO] controller.monitor: Flow-head cloning: the first N=3 packets of every new flow are cloned to the CPU port (clone_reason 4; N=0 disables). head_clone_n read back per switch: {1: 3, 2: 3}
+2026-12-08 21:50:28 [INFO] controller.monitor: Monitor started for switches [1, 2]
+2026-12-08 21:50:47 [ERROR] controller.model: Warm-up produced 16 samples for ['pkt_count', 'byte_count', 'duration_s', 'pkt_rate', 'mean_pkt_size', 'entropy'] (< 50); model NOT trained
+2026-12-08 21:50:47 [ERROR] controller.model: Warm-up produced 16 samples for ['new_flows', 'distinct_dst_ports', 'syn_only_ratio', 'pkt_count'] (< 50); model NOT trained
+2026-12-08 21:50:47 [ERROR] controller.monitor: Host-pair model NOT trained (insufficient warm-up pair samples: host pairs are counted once per window, not once per flow); host-pair detection disabled for this run. Flow-level detection is unaffected.
+2026-12-08 21:50:57 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:50:57 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:01 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:20 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:25 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:25 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:26 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:47 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:48 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:48 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:51:58 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:11 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:11 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:12 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:14 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:52:33 [INFO] __main__: Received signal, shutting down...
+2026-12-08 21:52:33 [INFO] __main__: Stopping
+2026-12-08 21:52:33 [INFO] controller.monitor: Monitor stopped
+2026-12-08 21:52:34 [INFO] __main__: Controller terminated cleanly
+2026-12-08 21:59:27 [INFO] controller.utils: Logging to results/warmup_15s/run_02/ctrl/controller.log
+2026-12-08 21:59:27 [INFO] __main__: AdaptMon Controller starting (run_id=20261208_215927, out_dir=results/warmup_15s/run_02/ctrl)
+2026-12-08 21:59:27 [INFO] __main__: DPI started (pid=884) on 1:am_s1dpi,2:am_s2dpi
+2026-12-08 21:59:27 [INFO] controller.dataplane: DataPlaneManager initialized with 2 switches
+2026-12-08 21:59:27 [INFO] __main__: Waiting for switches to come up...
+2026-12-08 21:59:27 [INFO] controller.dataplane: All switches are alive
+2026-12-08 21:59:27 [INFO] __main__: S1: mirroring session 100 -> CPU port 255 configured
+2026-12-08 21:59:27 [INFO] __main__: S2: mirroring session 100 -> CPU port 255 configured
+2026-12-08 21:59:27 [INFO] controller.monitor: Decision A: score -> level thresholds are per-model warm-up percentiles (MONITOR < p5, CLONE < p1); DROP is never set from a score -- only by DPI. Any DPI confirmation forces the flow to DROP (5-tuple drop rule) and, for a scan class, its source (source-IP drop rule). The z-score trigger of the earlier switch-global design is removed.
+2026-12-08 21:59:27 [INFO] controller.monitor: Decision B: a second IsolationForest scores host-pair aggregates ['new_flows', 'distinct_dst_ports', 'syn_only_ratio', 'pkt_count']; a pair escalating to CLONE installs a src-IP clone rule (every packet from that source is cloned from then on).
+2026-12-08 21:59:27 [INFO] controller.monitor: Decision C: data-plane adaptive sampling (NORMAL 1-in-64, MONITOR 1-in-8, CLONE/DROP every packet); the entropy feature is payload byte entropy from sampled clones (payload_sampled) when available this window, else flow-distribution entropy (flow_distribution).
+2026-12-08 21:59:27 [INFO] controller.monitor: Flow features=['pkt_count', 'byte_count', 'duration_s', 'pkt_rate', 'mean_pkt_size', 'entropy'], hysteresis up=2 / down=3 windows, train_until=1796747385.5525658
+2026-12-08 21:59:27 [INFO] controller.monitor: Flow-head cloning: the first N=3 packets of every new flow are cloned to the CPU port (clone_reason 4; N=0 disables). head_clone_n read back per switch: {1: 3, 2: 3}
+2026-12-08 21:59:27 [INFO] controller.monitor: Monitor started for switches [1, 2]
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S1 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:37 [WARNING] controller.monitor: S2 DPI confirmed sqli on inactive flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): expired unactioned after 10 windows
+2026-12-08 21:59:46 [ERROR] controller.model: Warm-up produced 16 samples for ['pkt_count', 'byte_count', 'duration_s', 'pkt_rate', 'mean_pkt_size', 'entropy'] (< 50); model NOT trained
+2026-12-08 21:59:46 [ERROR] controller.model: Warm-up produced 16 samples for ['new_flows', 'distinct_dst_ports', 'syn_only_ratio', 'pkt_count'] (< 50); model NOT trained
+2026-12-08 21:59:46 [ERROR] controller.monitor: Host-pair model NOT trained (insufficient warm-up pair samples: host pairs are counted once per window, not once per flow); host-pair detection disabled for this run. Flow-level detection is unaffected.
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 516): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 540): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 516): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 980): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 540): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 173): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 980): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 149): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 173): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 241): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 149): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 605): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 241): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 359): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 605): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:48 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60000, 359): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 21:59:51 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 21:59:51 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 516): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 149): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 605): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 241): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 540): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 980): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 173): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 21:59:52 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 359): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 516): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 149): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 540): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 173): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 359): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 980): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 605): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:52 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57000, 241): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56000, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56001, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:53 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56002, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:54 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:54 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56003, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 21:59:55 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 21:59:55 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:02 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:02 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56020, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:02 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:02 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56021, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:03 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:03 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56022, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:03 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:03 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56023, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 246): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 754): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 72): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 7): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 615): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 108): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 246): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 754): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 72): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 7): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 615): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 837): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 108): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 693): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 837): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:04 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57020, 693): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 246): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 615): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 108): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 837): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 72): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 754): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 7): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:06 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60020, 693): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:07 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:07 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56040, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56041, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56042, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56043, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 426): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 885): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 293): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 402): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 549): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 295): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 1012): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 406): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 426): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 885): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 293): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 402): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 549): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 295): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 1012): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57040, 406): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:23 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:23 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 295): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 402): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 885): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 295): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 549): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 402): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 406): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 885): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 293): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 549): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 426): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 406): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 1012): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 293): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 426): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60040, 1012): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:31 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:31 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 185): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 207): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 392): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 1009): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 185): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 417): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 207): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 836): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 392): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 810): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 1009): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 439): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 417): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 836): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 810): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:37 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60060, 439): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:40 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:40 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 1009): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 392): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 417): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 185): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 439): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 207): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 836): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 810): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 392): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 417): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 207): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 836): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 810): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 185): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 1009): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:41 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57060, 439): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:42 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:42 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56060, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:42 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:43 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56061, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:43 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:43 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56062, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:43 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:43 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56063, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:44 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:44 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:45 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56080, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56081, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56082, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:45 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56083, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 225): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 301): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 494): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 288): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 204): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 128): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 589): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 225): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 301): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 494): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 288): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 204): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 650): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 128): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 589): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:54 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57080, 650): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 301): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 128): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 204): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 494): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 650): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 589): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 288): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:55 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60080, 225): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:00:57 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:00:57 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 109): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 450): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 109): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 389): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 450): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 998): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 389): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 988): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 998): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 77): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 988): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 375): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 77): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 504): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 375): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:07 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60100, 504): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56100, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56101, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56102, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:09 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56103, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:10 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:10 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 375): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 988): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 504): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 109): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 77): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 389): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 450): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 998): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 375): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 988): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 504): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 109): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 77): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 389): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 450): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:11 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57100, 998): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 143): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 995): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 161): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 835): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 249): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 267): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 965): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:13 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60120, 74): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:14 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:14 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:17 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:17 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56120, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56121, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56122, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:18 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56123, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 249): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 143): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 965): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 161): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 995): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 835): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 74): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 267): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 249): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 143): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 965): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 161): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 995): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 835): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 74): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:20 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57120, 267): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:23 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:23 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 530): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 292): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 530): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 879): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 292): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 973): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 879): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 215): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 973): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 524): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 215): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 848): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 524): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 922): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 848): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:28 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 60140, 922): NORMAL -> DROP by DPI confirmation (class=null_scan, trigger=DPI-head)
+2026-12-08 22:01:31 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:31 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 292): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 922): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 973): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 530): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 879): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 524): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 215): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S1 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 848): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=IF-pair)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 973): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 879): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 215): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 530): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 848): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 524): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 922): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:32 [INFO] controller.monitor: S2 flow ('10.0.1.1', '10.0.2.1', 6, 57140, 292): NORMAL -> DROP by DPI confirmation (class=syn_scan, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56140, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56141, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56142, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S1 flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:34 [INFO] controller.monitor: S2 flow ('10.0.1.2', '10.0.2.2', 6, 56143, 8000): NORMAL -> DROP by DPI confirmation (class=sqli, trigger=DPI-head)
+2026-12-08 22:01:35 [INFO] controller.monitor: S1 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:35 [INFO] controller.monitor: S2 pair 10.0.1.1->10.0.2.1: DROP -> NORMAL (source drop lifted)
+2026-12-08 22:01:49 [INFO] __main__: Received signal, shutting down...
+2026-12-08 22:01:49 [INFO] __main__: Stopping
+2026-12-08 22:01:50 [INFO] controller.monitor: Monitor stopped
+2026-12-08 22:01:51 [INFO] __main__: Controller terminated cleanly

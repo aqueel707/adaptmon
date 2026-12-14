@@ -1,0 +1,14 @@
+{
+  "n_cycles": 8,
+  "seed": 873881088,
+  "ground_truth": {
+    "n_flows": 186,
+    "by_class": {
+      "benign": 18,
+      "null_scan": 64,
+      "syn_scan": 64,
+      "sqli": 32,
+      "rate_spike": 8
+    }
+  }
+}

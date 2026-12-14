@@ -127,6 +127,246 @@
       "series": "results/latency_bench_idle_20261018_102424",
       "run": "run_01",
       "registered": "2026-10-18T10:24:31"
+    },
+    "1923877502": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_01",
+      "registered": "2026-12-08T21:47:55"
+    },
+    "214294413": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_02",
+      "registered": "2026-12-08T21:47:55"
+    },
+    "439066529": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_03",
+      "registered": "2026-12-08T21:47:55"
+    },
+    "65273323": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_04",
+      "registered": "2026-12-08T21:47:55"
+    },
+    "1106210617": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_05",
+      "registered": "2026-12-08T21:47:55"
+    },
+    "1700158020": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_01",
+      "registered": "2026-12-08T21:56:35"
+    },
+    "873881088": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_02",
+      "registered": "2026-12-08T21:56:35"
+    },
+    "2143554355": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_03",
+      "registered": "2026-12-08T21:56:35"
+    },
+    "2077067952": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_04",
+      "registered": "2026-12-08T21:56:35"
+    },
+    "1708680946": {
+      "purpose": "final",
+      "series": "results/warmup_15s",
+      "run": "run_05",
+      "registered": "2026-12-08T21:56:35"
+    },
+    "983263887": {
+      "purpose": "final",
+      "series": "results/warmup_30s",
+      "run": "run_01",
+      "registered": "2026-12-08T22:09:56"
+    },
+    "1809015824": {
+      "purpose": "final",
+      "series": "results/warmup_30s",
+      "run": "run_02",
+      "registered": "2026-12-08T22:09:56"
+    },
+    "1562016845": {
+      "purpose": "final",
+      "series": "results/warmup_30s",
+      "run": "run_03",
+      "registered": "2026-12-08T22:09:56"
+    },
+    "1414755806": {
+      "purpose": "final",
+      "series": "results/warmup_30s",
+      "run": "run_04",
+      "registered": "2026-12-08T22:09:56"
+    },
+    "1032600415": {
+      "purpose": "final",
+      "series": "results/warmup_30s",
+      "run": "run_05",
+      "registered": "2026-12-08T22:09:56"
+    },
+    "1906432948": {
+      "purpose": "final",
+      "series": "results/warmup_60s",
+      "run": "run_01",
+      "registered": "2026-12-08T22:24:43"
+    },
+    "408465233": {
+      "purpose": "final",
+      "series": "results/warmup_60s",
+      "run": "run_02",
+      "registered": "2026-12-08T22:24:43"
+    },
+    "2833361": {
+      "purpose": "final",
+      "series": "results/warmup_60s",
+      "run": "run_03",
+      "registered": "2026-12-08T22:24:43"
+    },
+    "350120686": {
+      "purpose": "final",
+      "series": "results/warmup_60s",
+      "run": "run_04",
+      "registered": "2026-12-08T22:24:43"
+    },
+    "460138223": {
+      "purpose": "final",
+      "series": "results/warmup_60s",
+      "run": "run_05",
+      "registered": "2026-12-08T22:24:43"
+    },
+    "1148549472": {
+      "purpose": "final",
+      "series": "results/warmup_120s",
+      "run": "run_01",
+      "registered": "2026-12-08T22:41:44"
+    },
+    "361393559": {
+      "purpose": "final",
+      "series": "results/warmup_120s",
+      "run": "run_02",
+      "registered": "2026-12-08T22:41:44"
+    },
+    "1450996633": {
+      "purpose": "final",
+      "series": "results/warmup_120s",
+      "run": "run_03",
+      "registered": "2026-12-08T22:41:44"
+    },
+    "1335323441": {
+      "purpose": "final",
+      "series": "results/warmup_120s",
+      "run": "run_04",
+      "registered": "2026-12-08T22:41:44"
+    },
+    "462046186": {
+      "purpose": "final",
+      "series": "results/warmup_120s",
+      "run": "run_05",
+      "registered": "2026-12-08T22:41:44"
+    },
+    "1234567890": {
+      "purpose": "final",
+      "series": "results/paper_extended",
+      "run": "run_01",
+      "registered": "2026-12-08T23:11:06"
+    },
+    "987654321": {
+      "purpose": "final",
+      "series": "results/paper_extended",
+      "run": "run_02",
+      "registered": "2026-12-08T23:11:06"
+    },
+    "1122334455": {
+      "purpose": "final",
+      "series": "results/paper_extended",
+      "run": "run_03",
+      "registered": "2026-12-08T23:11:06"
+    },
+    "5566778899": {
+      "purpose": "final",
+      "series": "results/paper_extended",
+      "run": "run_04",
+      "registered": "2026-12-08T23:11:06"
+    },
+    "1357924680": {
+      "purpose": "final",
+      "series": "results/paper_extended",
+      "run": "run_05",
+      "registered": "2026-12-08T23:11:06"
+    },
+    "2001234567": {
+      "purpose": "final",
+      "series": "results/paper_5attacks",
+      "run": "run_01",
+      "registered": "2026-12-08T23:54:19"
+    },
+    "2009876543": {
+      "purpose": "final",
+      "series": "results/paper_5attacks",
+      "run": "run_02",
+      "registered": "2026-12-08T23:54:19"
+    },
+    "2005551234": {
+      "purpose": "final",
+      "series": "results/paper_5attacks",
+      "run": "run_03",
+      "registered": "2026-12-08T23:54:19"
+    },
+    "2007778899": {
+      "purpose": "final",
+      "series": "results/paper_5attacks",
+      "run": "run_04",
+      "registered": "2026-12-08T23:54:19"
+    },
+    "2003216549": {
+      "purpose": "final",
+      "series": "results/paper_5attacks",
+      "run": "run_05",
+      "registered": "2026-12-08T23:54:19"
+    },
+    "3141592653": {
+      "purpose": "final",
+      "series": "results/paper_5attacks_fixed",
+      "run": "run_01",
+      "registered": "2026-12-09T00:48:04"
+    },
+    "2718281828": {
+      "purpose": "final",
+      "series": "results/paper_5attacks_fixed",
+      "run": "run_02",
+      "registered": "2026-12-09T00:48:04"
+    },
+    "1618033988": {
+      "purpose": "final",
+      "series": "results/paper_5attacks_fixed",
+      "run": "run_03",
+      "registered": "2026-12-09T00:48:04"
+    },
+    "1414213562": {
+      "purpose": "final",
+      "series": "results/paper_5attacks_fixed",
+      "run": "run_04",
+      "registered": "2026-12-09T00:48:04"
+    },
+    "1732050808": {
+      "purpose": "final",
+      "series": "results/paper_5attacks_fixed",
+      "run": "run_05",
+      "registered": "2026-12-09T00:48:04"
     }
   }
 }

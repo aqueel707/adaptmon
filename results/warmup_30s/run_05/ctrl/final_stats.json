@@ -1,0 +1,18 @@
+{
+  "run_id": "20261208_222156",
+  "windows": 159,
+  "head_clone_n": 3,
+  "head_clone_n_readback": {
+    "1": 3,
+    "2": 3
+  },
+  "trained": false,
+  "pair_trained": false,
+  "flow_train_info": {},
+  "pair_train_info": {},
+  "flows_tracked": 0,
+  "pairs_tracked": 8,
+  "forced_drops": 288,
+  "pending_confirmations": 0,
+  "alerts_written": 314
+}

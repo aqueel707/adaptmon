@@ -1,0 +1,2744 @@
+{
+  "n_flows": 930,
+  "overall": {
+    "tp": 800,
+    "fn": 40,
+    "fp": 18,
+    "tn": 72,
+    "tpr": 0.9523809523809523,
+    "tpr_ci95": [
+      0.9357180569770536,
+      0.9657656139389674
+    ],
+    "fpr": 0.2,
+    "fpr_ci95": [
+      0.1230555460109144,
+      0.2975424501327269
+    ],
+    "precision": 0.9779951100244498,
+    "precision_ci95": [
+      0.9654450844133068,
+      0.9869076061258225
+    ],
+    "f1": 0.9650180940892642
+  },
+  "benign": {
+    "n": 90,
+    "n_escalated_clone_or_above": 18,
+    "false_positives_by_trigger": {
+      "DPI-head": {
+        "k": 18,
+        "n": 90,
+        "rate": 0.2,
+        "ci95": [
+          0.1230555460109144,
+          0.2975424501327269
+        ]
+      }
+    },
+    "n_dropped": 0,
+    "drop_rate": 0.0,
+    "packet_drops": {
+      "flows_with_dropped_packets": 0,
+      "packets_dropped": 0,
+      "packets_seen": 239,
+      "dropped_share": 0.0,
+      "packets_delivered_after_drop": 0,
+      "flows_with_delivery_after_drop": 0
+    }
+  },
+  "per_attack_class": {
+    "null_scan": {
+      "n": 320,
+      "n_observed": 320,
+      "detected_clone_or_above": 320,
+      "detected_recall": 1.0,
+      "detected_recall_ci95": [
+        0.9885384416119251,
+        1.0
+      ],
+      "recall_by_trigger": {
+        "IF-pair": {
+          "k": 32,
+          "n": 320,
+          "rate": 0.1,
+          "ci95": [
+            0.06941023499661102,
+            0.13823291661883066
+          ]
+        },
+        "DPI-head": {
+          "k": 288,
+          "n": 320,
+          "rate": 0.9,
+          "ci95": [
+            0.8617670833811694,
+            0.930589765003389
+          ]
+        }
+      },
+      "detect_latency_s": {
+        "n": 320,
+        "mean": 0.6078140377998352,
+        "median": 0.5763231515884399,
+        "p95": 1.0050710201263433,
+        "max": 1.1429016590118408
+      },
+      "dpi_confirmed": 320,
+      "dpi_confirmed_recall": 1.0,
+      "dpi_confirmed_recall_ci95": [
+        0.9885384416119251,
+        1.0
+      ],
+      "dpi_latency_s": {
+        "n": 320,
+        "mean": 0.15381155237555505,
+        "median": 0.15401136875152588,
+        "p95": 0.2091675281524658,
+        "max": 0.22336983680725098
+      },
+      "dropped": 320,
+      "packet_drops": {
+        "flows_with_dropped_packets": 144,
+        "packets_dropped": 288,
+        "packets_seen": 469,
+        "dropped_share": 0.6140724946695096,
+        "packets_delivered_after_drop": 8,
+        "flows_with_delivery_after_drop": 8
+      },
+      "time_to_drop": {
+        "n_phases": 40,
+        "n_phases_dropped": 40,
+        "n_phases_drop_in_force_at_start": 19,
+        "per_phase_s": {
+          "n": 40,
+          "mean": 0.3144946157932281,
+          "median": 0.18830132484436035,
+          "p95": 0.905963099002838,
+          "max": 1.0530447959899902
+        },
+        "n_flows_dropped": 320,
+        "per_flow_s": {
+          "n": 320,
+          "mean": 0.3144747674465179,
+          "median": 0.18828916549682617,
+          "p95": 0.9059622406959539,
+          "max": 1.0530447959899902
+        }
+      }
+    },
+    "rate_spike": {
+      "n": 40,
+      "n_observed": 40,
+      "detected_clone_or_above": 0,
+      "detected_recall": 0.0,
+      "detected_recall_ci95": [
+        0.0,
+        0.08809730287880237
+      ],
+      "recall_by_trigger": {},
+      "detect_latency_s": {
+        "n": 0
+      },
+      "dpi_confirmed": 0,
+      "dpi_confirmed_recall": 0.0,
+      "dpi_confirmed_recall_ci95": [
+        0.0,
+        0.08809730287880237
+      ],
+      "dpi_latency_s": {
+        "n": 0
+      },
+      "dropped": 0,
+      "packet_drops": {
+        "flows_with_dropped_packets": 0,
+        "packets_dropped": 0,
+        "packets_seen": 199928,
+        "dropped_share": 0.0,
+        "packets_delivered_after_drop": 0,
+        "flows_with_delivery_after_drop": 0
+      },
+      "time_to_drop": {
+        "n_phases": 40,
+        "n_phases_dropped": 0,
+        "n_phases_drop_in_force_at_start": 0,
+        "per_phase_s": {
+          "n": 0
+        },
+        "n_flows_dropped": 0,
+        "per_flow_s": {
+          "n": 0
+        }
+      }
+    },
+    "sqli": {
+      "n": 160,
+      "n_observed": 160,
+      "detected_clone_or_above": 160,
+      "detected_recall": 1.0,
+      "detected_recall_ci95": [
+        0.9772082505445334,
+        1.0
+      ],
+      "recall_by_trigger": {
+        "DPI-head": {
+          "k": 160,
+          "n": 160,
+          "rate": 1.0,
+          "ci95": [
+            0.9772082505445334,
+            1.0
+          ]
+        }
+      },
+      "detect_latency_s": {
+        "n": 160,
+        "mean": 0.4690603449940681,
+        "median": 0.4912499189376831,
+        "p95": 0.8793160915374754,
+        "max": 0.9628510475158691
+      },
+      "dpi_confirmed": 160,
+      "dpi_confirmed_recall": 1.0,
+      "dpi_confirmed_recall_ci95": [
+        0.9772082505445334,
+        1.0
+      ],
+      "dpi_latency_s": {
+        "n": 160,
+        "mean": 0.040761859714984895,
+        "median": 0.036528944969177246,
+        "p95": 0.0711434006690979,
+        "max": 0.08665347099304199
+      },
+      "dropped": 160,
+      "packet_drops": {
+        "flows_with_dropped_packets": 0,
+        "packets_dropped": 0,
+        "packets_seen": 842,
+        "dropped_share": 0.0,
+        "packets_delivered_after_drop": 0,
+        "flows_with_delivery_after_drop": 0
+      },
+      "time_to_drop": {
+        "n_phases": 40,
+        "n_phases_dropped": 40,
+        "n_phases_drop_in_force_at_start": 2,
+        "per_phase_s": {
+          "n": 40,
+          "mean": 0.49119832515716555,
+          "median": 0.5749796628952026,
+          "p95": 0.8663653373718261,
+          "max": 0.9151854515075684
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.4690603449940681,
+          "median": 0.4912499189376831,
+          "p95": 0.8793160915374754,
+          "max": 0.9628510475158691
+        }
+      }
+    },
+    "syn_scan": {
+      "n": 320,
+      "n_observed": 319,
+      "detected_clone_or_above": 320,
+      "detected_recall": 1.0,
+      "detected_recall_ci95": [
+        0.9885384416119251,
+        1.0
+      ],
+      "recall_by_trigger": {
+        "IF-pair": {
+          "k": 44,
+          "n": 320,
+          "rate": 0.1375,
+          "ci95": [
+            0.1017168881217847,
+            0.18016006007014115
+          ]
+        },
+        "DPI-head": {
+          "k": 275,
+          "n": 320,
+          "rate": 0.859375,
+          "ci95": [
+            0.8163925429292148,
+            0.8955429325468305
+          ]
+        },
+        "DPI-level": {
+          "k": 1,
+          "n": 320,
+          "rate": 0.003125,
+          "ci95": [
+            7.911502019262081e-05,
+            0.017287520476895045
+          ]
+        }
+      },
+      "detect_latency_s": {
+        "n": 320,
+        "mean": 0.8290721990168095,
+        "median": 0.5606117248535156,
+        "p95": 2.6812747240066552,
+        "max": 2.9294562339782715
+      },
+      "dpi_confirmed": 320,
+      "dpi_confirmed_recall": 1.0,
+      "dpi_confirmed_recall_ci95": [
+        0.9885384416119251,
+        1.0
+      ],
+      "dpi_latency_s": {
+        "n": 320,
+        "mean": 0.40754046514630315,
+        "median": 0.1750960350036621,
+        "p95": 2.140179193019867,
+        "max": 2.1658921241760254
+      },
+      "dropped": 319,
+      "packet_drops": {
+        "flows_with_dropped_packets": 56,
+        "packets_dropped": 80,
+        "packets_seen": 377,
+        "dropped_share": 0.21220159151193635,
+        "packets_delivered_after_drop": 32,
+        "flows_with_delivery_after_drop": 32
+      },
+      "time_to_drop": {
+        "n_phases": 40,
+        "n_phases_dropped": 40,
+        "n_phases_drop_in_force_at_start": 7,
+        "per_phase_s": {
+          "n": 40,
+          "mean": 0.4555766642093658,
+          "median": 0.4630855321884155,
+          "p95": 1.0026618003845214,
+          "max": 1.0556843280792236
+        },
+        "n_flows_dropped": 320,
+        "per_flow_s": {
+          "n": 320,
+          "mean": 0.45552833303809165,
+          "median": 0.46307432651519775,
+          "p95": 1.0026598334312444,
+          "max": 1.0556843280792236
+        }
+      }
+    }
+  },
+  "attack_packet_drops": {
+    "flows_with_dropped_packets": 200,
+    "packets_dropped": 368,
+    "packets_seen": 201616,
+    "dropped_share": 0.001825251964129831,
+    "packets_delivered_after_drop": 40,
+    "flows_with_delivery_after_drop": 40
+  },
+  "attack_time_to_drop": {
+    "n_phases": 160,
+    "n_phases_dropped": 120,
+    "n_phases_drop_in_force_at_start": 28,
+    "per_phase_s": {
+      "n": 120,
+      "mean": 0.4204232017199198,
+      "median": 0.4038499593734741,
+      "p95": 0.9730854630470276,
+      "max": 1.0556843280792236
+    },
+    "n_flows_dropped": 800,
+    "per_flow_s": {
+      "n": 800,
+      "mean": 0.40181330919265745,
+      "median": 0.38037657737731934,
+      "p95": 0.9826761841773983,
+      "max": 1.0556843280792236
+    }
+  },
+  "detect_latency_s_by_trigger": {
+    "IF-pair": {
+      "n": 76,
+      "mean": 1.6160995175963955,
+      "median": 1.0025304555892944,
+      "p95": 2.9294221997261047,
+      "max": 2.9294562339782715
+    },
+    "DPI-head": {
+      "n": 723,
+      "mean": 0.5692045128032215,
+      "median": 0.5415525436401367,
+      "p95": 1.0005868673324585,
+      "max": 2.9294469356536865
+    },
+    "DPI-level": {
+      "n": 1,
+      "mean": 0.4948248863220215,
+      "median": 0.4948248863220215,
+      "p95": 0.4948248863220215,
+      "max": 0.4948248863220215
+    }
+  },
+  "inspection": {
+    "forwarded_packets": 406742,
+    "cloned_packets": 11422,
+    "cloned_per_forwarded": 0.028081683229172302,
+    "inspection_reduction_packets": 0.9719183167708277,
+    "forwarded_bytes": 42983234,
+    "cloned_bytes": 1114638,
+    "inspection_reduction_bytes": 0.9740680750080368,
+    "dropped_packets": 368,
+    "inspection_reduction_packets_incl_dropped": 0.9719437007197071,
+    "per_run_reduction_packets": [
+      0.9720200629425649,
+      0.9718098702320095,
+      0.9719890713072588,
+      0.9716489779874213,
+      0.9721238938053097
+    ],
+    "clones_by_reason": {
+      "head": {
+        "packets": 4815,
+        "bytes": 433160,
+        "share_of_forwarded_packets": 0.011837970998814973,
+        "share_of_forwarded_bytes": 0.010077417627533563
+      },
+      "sample": {
+        "packets": 6238,
+        "bytes": 661228,
+        "share_of_forwarded_packets": 0.015336503237924778,
+        "share_of_forwarded_bytes": 0.01538339344126596
+      },
+      "level": {
+        "packets": 113,
+        "bytes": 6138,
+        "share_of_forwarded_packets": 0.00027781738792649884,
+        "share_of_forwarded_bytes": 0.0001427998647100402
+      },
+      "hostpair": {
+        "packets": 256,
+        "bytes": 14112,
+        "share_of_forwarded_packets": 0.0006293916045060506,
+        "share_of_forwarded_bytes": 0.00032831405845358216
+      }
+    }
+  },
+  "drop_accounting": {
+    "switch_dropped_packets": 368,
+    "attributed_attack": 368,
+    "attributed_benign": 0,
+    "attributed_share": 1.0,
+    "switch_dropped_bytes": 20192
+  },
+  "capacity": {
+    "budget_pps": 2500,
+    "max_pps": 1197.2352978317997,
+    "windows_over_budget": 0,
+    "dpi_kernel_drops": 0,
+    "dpi_kernel_received": 11422
+  },
+  "resources": {
+    "poll_total_ms": {
+      "n": 0
+    },
+    "poll_read_ms": {
+      "n": 0
+    },
+    "controller_cpu_pct": {
+      "n": 0
+    },
+    "controller_rss_mb": {
+      "n": 0
+    },
+    "dpi_cpu_pct": {
+      "n": 0
+    },
+    "dpi_rss_mb": {
+      "n": 0
+    }
+  },
+  "series_dir": "results/warmup_120s",
+  "n_runs": 5,
+  "per_run": {
+    "run_01": {
+      "n_flows": 186,
+      "overall": {
+        "tp": 160,
+        "fn": 8,
+        "fp": 4,
+        "tn": 14,
+        "tpr": 0.9523809523809523,
+        "tpr_ci95": [
+          0.9083298342350349,
+          0.979220179424047
+        ],
+        "fpr": 0.2222222222222222,
+        "fpr_ci95": [
+          0.0640920477176665,
+          0.4763727657364801
+        ],
+        "precision": 0.975609756097561,
+        "precision_ci95": [
+          0.9387311040425613,
+          0.9933153849140945
+        ],
+        "f1": 0.963855421686747
+      },
+      "benign": {
+        "n": 18,
+        "n_escalated_clone_or_above": 4,
+        "false_positives_by_trigger": {
+          "DPI-head": {
+            "k": 4,
+            "n": 18,
+            "rate": 0.2222222222222222,
+            "ci95": [
+              0.0640920477176665,
+              0.4763727657364801
+            ]
+          }
+        },
+        "n_dropped": 0,
+        "drop_rate": 0.0,
+        "packet_drops": {
+          "flows_with_dropped_packets": 0,
+          "packets_dropped": 0,
+          "packets_seen": 45,
+          "dropped_share": 0.0,
+          "packets_delivered_after_drop": 0,
+          "flows_with_delivery_after_drop": 0
+        }
+      },
+      "per_attack_class": {
+        "null_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 16,
+              "n": 64,
+              "rate": 0.25,
+              "ci95": [
+                0.15015557408527277,
+                0.3739904568818191
+              ]
+            },
+            "DPI-head": {
+              "k": 48,
+              "n": 64,
+              "rate": 0.75,
+              "ci95": [
+                0.6260095431181809,
+                0.8498444259147272
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.5879925265908241,
+            "median": 0.5103862285614014,
+            "p95": 1.002524495124817,
+            "max": 1.002547264099121
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.11421286314725876,
+            "median": 0.11905395984649658,
+            "p95": 0.13492701053619385,
+            "max": 0.13499212265014648
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 40,
+            "packets_dropped": 80,
+            "packets_seen": 104,
+            "dropped_share": 0.7692307692307693,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 5,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.26913467049598694,
+              "median": 0.0,
+              "p95": 0.9121771574020385,
+              "max": 0.9532179832458496
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.2691255994141102,
+              "median": 0.0,
+              "p95": 0.9532047271728515,
+              "max": 0.9532179832458496
+            }
+          }
+        },
+        "rate_spike": {
+          "n": 8,
+          "n_observed": 8,
+          "detected_clone_or_above": 0,
+          "detected_recall": 0.0,
+          "detected_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "recall_by_trigger": {},
+          "detect_latency_s": {
+            "n": 0
+          },
+          "dpi_confirmed": 0,
+          "dpi_confirmed_recall": 0.0,
+          "dpi_confirmed_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "dpi_latency_s": {
+            "n": 0
+          },
+          "dropped": 0,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 39999,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 0,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 0
+            },
+            "n_flows_dropped": 0,
+            "per_flow_s": {
+              "n": 0
+            }
+          }
+        },
+        "sqli": {
+          "n": 32,
+          "n_observed": 32,
+          "detected_clone_or_above": 32,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 32,
+              "n": 32,
+              "rate": 1.0,
+              "ci95": [
+                0.8911188393206471,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 32,
+            "mean": 0.4626268595457077,
+            "median": 0.4818854331970215,
+            "p95": 0.8406510949134827,
+            "max": 0.9628510475158691
+          },
+          "dpi_confirmed": 32,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 32,
+            "mean": 0.02611488848924637,
+            "median": 0.02518916130065918,
+            "p95": 0.03386762142181396,
+            "max": 0.04617142677307129
+          },
+          "dropped": 32,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 166,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 1,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.48005932569503784,
+              "median": 0.5626962184906006,
+              "p95": 0.7990111231803894,
+              "max": 0.8267810344696045
+            },
+            "n_flows_dropped": 32,
+            "per_flow_s": {
+              "n": 32,
+              "mean": 0.4626268595457077,
+              "median": 0.4818854331970215,
+              "p95": 0.8406510949134827,
+              "max": 0.9628510475158691
+            }
+          }
+        },
+        "syn_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 7,
+              "n": 64,
+              "rate": 0.109375,
+              "ci95": [
+                0.045121020187114856,
+                0.2124572259554024
+              ]
+            },
+            "DPI-head": {
+              "k": 57,
+              "n": 64,
+              "rate": 0.890625,
+              "ci95": [
+                0.7875427740445976,
+                0.9548789798128852
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.8177504278719425,
+            "median": 0.6663070917129517,
+            "p95": 2.6704771399497984,
+            "max": 2.6704914569854736
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.38283513858914375,
+            "median": 0.13360369205474854,
+            "p95": 2.1299781680107115,
+            "max": 2.1299924850463867
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 8,
+            "packets_dropped": 8,
+            "packets_seen": 72,
+            "dropped_share": 0.1111111111111111,
+            "packets_delivered_after_drop": 8,
+            "flows_with_delivery_after_drop": 8
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 1,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.4840105473995209,
+              "median": 0.4453846216201782,
+              "p95": 0.9880643844604491,
+              "max": 1.0420606136322021
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.4839407578110695,
+              "median": 0.4453718662261963,
+              "p95": 1.0420351862907409,
+              "max": 1.0420606136322021
+            }
+          }
+        }
+      },
+      "attack_packet_drops": {
+        "flows_with_dropped_packets": 48,
+        "packets_dropped": 88,
+        "packets_seen": 40341,
+        "dropped_share": 0.0021814035348652733,
+        "packets_delivered_after_drop": 8,
+        "flows_with_delivery_after_drop": 8
+      },
+      "attack_time_to_drop": {
+        "n_phases": 32,
+        "n_phases_dropped": 24,
+        "n_phases_drop_in_force_at_start": 7,
+        "per_phase_s": {
+          "n": 24,
+          "mean": 0.41106818119684857,
+          "median": 0.37248003482818604,
+          "p95": 0.9434031367301939,
+          "max": 1.0420606136322021
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.3937519147992134,
+          "median": 0.3107558488845825,
+          "p95": 0.9668095588684068,
+          "max": 1.0420606136322021
+        }
+      },
+      "detect_latency_s_by_trigger": {
+        "IF-pair": {
+          "n": 23,
+          "mean": 1.2777382809182871,
+          "median": 1.0025224685668945,
+          "p95": 2.670481252670288,
+          "max": 2.6704914569854736
+        },
+        "DPI-head": {
+          "n": 137,
+          "mean": 0.5502454608026213,
+          "median": 0.5326111316680908,
+          "p95": 1.0420241832733155,
+          "max": 2.6704790592193604
+        }
+      },
+      "inspection": {
+        "forwarded_packets": 81344,
+        "cloned_packets": 2276,
+        "cloned_per_forwarded": 0.02797993705743509,
+        "inspection_reduction_packets": 0.9720200629425649,
+        "forwarded_bytes": 8598282,
+        "cloned_bytes": 222782,
+        "inspection_reduction_bytes": 0.9740899402927236,
+        "dropped_packets": 88,
+        "inspection_reduction_packets_incl_dropped": 0.9720502996365066,
+        "per_run_reduction_packets": [
+          0.9720200629425649
+        ],
+        "clones_by_reason": {
+          "head": {
+            "packets": 940,
+            "bytes": 85710,
+            "share_of_forwarded_packets": 0.0115558615263572,
+            "share_of_forwarded_bytes": 0.009968270405646152
+          },
+          "sample": {
+            "packets": 1248,
+            "bytes": 132288,
+            "share_of_forwarded_packets": 0.015342250196695516,
+            "share_of_forwarded_bytes": 0.015385399083212204
+          },
+          "level": {
+            "packets": 24,
+            "bytes": 1296,
+            "share_of_forwarded_packets": 0.0002950432730133753,
+            "share_of_forwarded_bytes": 0.00015072778492261594
+          },
+          "hostpair": {
+            "packets": 64,
+            "bytes": 3488,
+            "share_of_forwarded_packets": 0.0007867820613690008,
+            "share_of_forwarded_bytes": 0.0004056624334954355
+          }
+        }
+      },
+      "drop_accounting": {
+        "switch_dropped_packets": 88,
+        "attributed_attack": 88,
+        "attributed_benign": 0,
+        "attributed_share": 1.0,
+        "switch_dropped_bytes": 4784
+      },
+      "capacity": {
+        "budget_pps": 2500,
+        "per_switch": {
+          "1": {
+            "max_pps": 1058.9603612955275,
+            "p99_pps": 1027.093380980824,
+            "windows_over_budget": 0,
+            "n_windows": 249
+          },
+          "2": {
+            "max_pps": 1068.9760428075733,
+            "p99_pps": 1056.8411021389627,
+            "windows_over_budget": 0,
+            "n_windows": 249
+          }
+        },
+        "max_pps": 1068.9760428075733,
+        "windows_over_budget": 0,
+        "dpi_kernel_received": 2276,
+        "dpi_kernel_drops": 0
+      },
+      "resources": {
+        "poll_total_ms": {
+          "n": 0
+        },
+        "poll_read_ms": {
+          "n": 0
+        },
+        "controller_cpu_pct": {
+          "n": 0
+        },
+        "controller_rss_mb": {
+          "n": 0
+        },
+        "dpi_cpu_pct": {
+          "n": 0
+        },
+        "dpi_rss_mb": {
+          "n": 0
+        }
+      }
+    },
+    "run_02": {
+      "n_flows": 186,
+      "overall": {
+        "tp": 160,
+        "fn": 8,
+        "fp": 4,
+        "tn": 14,
+        "tpr": 0.9523809523809523,
+        "tpr_ci95": [
+          0.9083298342350349,
+          0.979220179424047
+        ],
+        "fpr": 0.2222222222222222,
+        "fpr_ci95": [
+          0.0640920477176665,
+          0.4763727657364801
+        ],
+        "precision": 0.975609756097561,
+        "precision_ci95": [
+          0.9387311040425613,
+          0.9933153849140945
+        ],
+        "f1": 0.963855421686747
+      },
+      "benign": {
+        "n": 18,
+        "n_escalated_clone_or_above": 4,
+        "false_positives_by_trigger": {
+          "DPI-head": {
+            "k": 4,
+            "n": 18,
+            "rate": 0.2222222222222222,
+            "ci95": [
+              0.0640920477176665,
+              0.4763727657364801
+            ]
+          }
+        },
+        "n_dropped": 0,
+        "drop_rate": 0.0,
+        "packet_drops": {
+          "flows_with_dropped_packets": 0,
+          "packets_dropped": 0,
+          "packets_seen": 47,
+          "dropped_share": 0.0,
+          "packets_delivered_after_drop": 0,
+          "flows_with_delivery_after_drop": 0
+        }
+      },
+      "per_attack_class": {
+        "null_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 8,
+              "n": 64,
+              "rate": 0.125,
+              "ci95": [
+                0.05554279117960204,
+                0.23152630596600407
+              ]
+            },
+            "DPI-head": {
+              "k": 56,
+              "n": 64,
+              "rate": 0.875,
+              "ci95": [
+                0.7684736940339959,
+                0.944457208820398
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.6231115646660328,
+            "median": 0.6059980392456055,
+            "p95": 0.9390486598014831,
+            "max": 0.9390559196472168
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.1254904307425022,
+            "median": 0.13312828540802002,
+            "p95": 0.14170522689819337,
+            "max": 0.1417992115020752
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 32,
+            "packets_dropped": 64,
+            "packets_seen": 96,
+            "dropped_share": 0.6666666666666666,
+            "packets_delivered_after_drop": 8,
+            "flows_with_delivery_after_drop": 8
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 5,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.20625707507133484,
+              "median": 0.0,
+              "p95": 0.7131908893585204,
+              "max": 0.7997329235076904
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.20624490082263947,
+              "median": 0.0,
+              "p95": 0.7996991515159607,
+              "max": 0.7997329235076904
+            }
+          }
+        },
+        "rate_spike": {
+          "n": 8,
+          "n_observed": 8,
+          "detected_clone_or_above": 0,
+          "detected_recall": 0.0,
+          "detected_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "recall_by_trigger": {},
+          "detect_latency_s": {
+            "n": 0
+          },
+          "dpi_confirmed": 0,
+          "dpi_confirmed_recall": 0.0,
+          "dpi_confirmed_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "dpi_latency_s": {
+            "n": 0
+          },
+          "dropped": 0,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 39998,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 0,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 0
+            },
+            "n_flows_dropped": 0,
+            "per_flow_s": {
+              "n": 0
+            }
+          }
+        },
+        "sqli": {
+          "n": 32,
+          "n_observed": 32,
+          "detected_clone_or_above": 32,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 32,
+              "n": 32,
+              "rate": 1.0,
+              "ci95": [
+                0.8911188393206471,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 32,
+            "mean": 0.5102077201008797,
+            "median": 0.5407572984695435,
+            "p95": 0.8773831963539124,
+            "max": 0.9072213172912598
+          },
+          "dpi_confirmed": 32,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 32,
+            "mean": 0.025702573359012604,
+            "median": 0.025260090827941895,
+            "p95": 0.03438485860824585,
+            "max": 0.03506064414978027
+          },
+          "dropped": 32,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 169,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.5264721810817719,
+              "median": 0.6091501712799072,
+              "p95": 0.8571999907493592,
+              "max": 0.8645715713500977
+            },
+            "n_flows_dropped": 32,
+            "per_flow_s": {
+              "n": 32,
+              "mean": 0.5102077201008797,
+              "median": 0.5407572984695435,
+              "p95": 0.8773831963539124,
+              "max": 0.9072213172912598
+            }
+          }
+        },
+        "syn_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 14,
+              "n": 64,
+              "rate": 0.21875,
+              "ci95": [
+                0.12506827371524631,
+                0.3396963118152601
+              ]
+            },
+            "DPI-head": {
+              "k": 50,
+              "n": 64,
+              "rate": 0.78125,
+              "ci95": [
+                0.6603036881847398,
+                0.8749317262847537
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 1.1539642922580242,
+            "median": 0.7618967294692993,
+            "p95": 2.886166751384735,
+            "max": 2.886183738708496
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.619881272315979,
+            "median": 0.13656878471374512,
+            "p95": 2.13957279920578,
+            "max": 2.139589786529541
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 16,
+            "packets_dropped": 16,
+            "packets_seen": 80,
+            "dropped_share": 0.2,
+            "packets_delivered_after_drop": 16,
+            "flows_with_delivery_after_drop": 16
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 2,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.47038978338241577,
+              "median": 0.49251794815063477,
+              "p95": 1.029976212978363,
+              "max": 1.0556843280792236
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.47037266567349434,
+              "median": 0.4924987554550171,
+              "p95": 1.0556595087051392,
+              "max": 1.0556843280792236
+            }
+          }
+        }
+      },
+      "attack_packet_drops": {
+        "flows_with_dropped_packets": 48,
+        "packets_dropped": 80,
+        "packets_seen": 40343,
+        "dropped_share": 0.0019829958109213496,
+        "packets_delivered_after_drop": 24,
+        "flows_with_delivery_after_drop": 24
+      },
+      "attack_time_to_drop": {
+        "n_phases": 32,
+        "n_phases_dropped": 24,
+        "n_phases_drop_in_force_at_start": 7,
+        "per_phase_s": {
+          "n": 24,
+          "mean": 0.40103967984517414,
+          "median": 0.3891725540161133,
+          "p95": 0.9645834207534788,
+          "max": 1.0556843280792236
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.3726885706186295,
+          "median": 0.3311741352081299,
+          "p95": 0.9859030961990344,
+          "max": 1.0556843280792236
+        }
+      },
+      "detect_latency_s_by_trigger": {
+        "IF-pair": {
+          "n": 22,
+          "mean": 2.0815227790312334,
+          "median": 2.5825620889663696,
+          "p95": 2.886172723770142,
+          "max": 2.886183738708496
+        },
+        "DPI-head": {
+          "n": 138,
+          "mean": 0.610623193823773,
+          "median": 0.541560173034668,
+          "p95": 1.0556538343429565,
+          "max": 2.8861701488494873
+        }
+      },
+      "inspection": {
+        "forwarded_packets": 81376,
+        "cloned_packets": 2294,
+        "cloned_per_forwarded": 0.02819012976799056,
+        "inspection_reduction_packets": 0.9718098702320095,
+        "forwarded_bytes": 8599558,
+        "cloned_bytes": 223186,
+        "inspection_reduction_bytes": 0.9740468056614072,
+        "dropped_packets": 80,
+        "inspection_reduction_packets_incl_dropped": 0.9718375564722058,
+        "per_run_reduction_packets": [
+          0.9718098702320095
+        ],
+        "clones_by_reason": {
+          "head": {
+            "packets": 966,
+            "bytes": 86514,
+            "share_of_forwarded_packets": 0.011870821863940229,
+            "share_of_forwarded_bytes": 0.01006028449369142
+          },
+          "sample": {
+            "packets": 1248,
+            "bytes": 132288,
+            "share_of_forwarded_packets": 0.01533621706645694,
+            "share_of_forwarded_bytes": 0.015383116202018755
+          },
+          "level": {
+            "packets": 24,
+            "bytes": 1296,
+            "share_of_forwarded_packets": 0.0002949272512780181,
+            "share_of_forwarded_bytes": 0.000150705419976236
+          },
+          "hostpair": {
+            "packets": 56,
+            "bytes": 3088,
+            "share_of_forwarded_packets": 0.0006881635863153756,
+            "share_of_forwarded_bytes": 0.00035908822290634006
+          }
+        }
+      },
+      "drop_accounting": {
+        "switch_dropped_packets": 80,
+        "attributed_attack": 80,
+        "attributed_benign": 0,
+        "attributed_share": 1.0,
+        "switch_dropped_bytes": 4384
+      },
+      "capacity": {
+        "budget_pps": 2500,
+        "per_switch": {
+          "1": {
+            "max_pps": 1047.0361967679337,
+            "p99_pps": 1024.2198372308794,
+            "windows_over_budget": 0,
+            "n_windows": 248
+          },
+          "2": {
+            "max_pps": 1052.045196612903,
+            "p99_pps": 1031.7022049319266,
+            "windows_over_budget": 0,
+            "n_windows": 248
+          }
+        },
+        "max_pps": 1052.045196612903,
+        "windows_over_budget": 0,
+        "dpi_kernel_received": 2294,
+        "dpi_kernel_drops": 0
+      },
+      "resources": {
+        "poll_total_ms": {
+          "n": 0
+        },
+        "poll_read_ms": {
+          "n": 0
+        },
+        "controller_cpu_pct": {
+          "n": 0
+        },
+        "controller_rss_mb": {
+          "n": 0
+        },
+        "dpi_cpu_pct": {
+          "n": 0
+        },
+        "dpi_rss_mb": {
+          "n": 0
+        }
+      }
+    },
+    "run_03": {
+      "n_flows": 186,
+      "overall": {
+        "tp": 160,
+        "fn": 8,
+        "fp": 3,
+        "tn": 15,
+        "tpr": 0.9523809523809523,
+        "tpr_ci95": [
+          0.9083298342350349,
+          0.979220179424047
+        ],
+        "fpr": 0.16666666666666666,
+        "fpr_ci95": [
+          0.035785083121574676,
+          0.41417749139477406
+        ],
+        "precision": 0.9815950920245399,
+        "precision_ci95": [
+          0.9471572937399285,
+          0.9961882634500796
+        ],
+        "f1": 0.9667673716012085
+      },
+      "benign": {
+        "n": 18,
+        "n_escalated_clone_or_above": 3,
+        "false_positives_by_trigger": {
+          "DPI-head": {
+            "k": 3,
+            "n": 18,
+            "rate": 0.16666666666666666,
+            "ci95": [
+              0.035785083121574676,
+              0.41417749139477406
+            ]
+          }
+        },
+        "n_dropped": 0,
+        "drop_rate": 0.0,
+        "packet_drops": {
+          "flows_with_dropped_packets": 0,
+          "packets_dropped": 0,
+          "packets_seen": 49,
+          "dropped_share": 0.0,
+          "packets_delivered_after_drop": 0,
+          "flows_with_delivery_after_drop": 0
+        }
+      },
+      "per_attack_class": {
+        "null_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 8,
+              "n": 64,
+              "rate": 0.125,
+              "ci95": [
+                0.05554279117960204,
+                0.23152630596600407
+              ]
+            },
+            "DPI-head": {
+              "k": 56,
+              "n": 64,
+              "rate": 0.875,
+              "ci95": [
+                0.7684736940339959,
+                0.944457208820398
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.5466482676565647,
+            "median": 0.3902454376220703,
+            "p95": 1.1428624987602234,
+            "max": 1.1429016590118408
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.1764175444841385,
+            "median": 0.18148291110992432,
+            "p95": 0.20963411331176757,
+            "max": 0.21079063415527344
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 24,
+            "packets_dropped": 48,
+            "packets_seen": 88,
+            "dropped_share": 0.5454545454545454,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 3,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.32933083176612854,
+              "median": 0.33876609802246094,
+              "p95": 0.8163697838783263,
+              "max": 0.9034759998321533
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.32931719720363617,
+              "median": 0.33874809741973877,
+              "p95": 0.9034635901451111,
+              "max": 0.9034759998321533
+            }
+          }
+        },
+        "rate_spike": {
+          "n": 8,
+          "n_observed": 8,
+          "detected_clone_or_above": 0,
+          "detected_recall": 0.0,
+          "detected_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "recall_by_trigger": {},
+          "detect_latency_s": {
+            "n": 0
+          },
+          "dpi_confirmed": 0,
+          "dpi_confirmed_recall": 0.0,
+          "dpi_confirmed_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "dpi_latency_s": {
+            "n": 0
+          },
+          "dropped": 0,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 39934,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 0,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 0
+            },
+            "n_flows_dropped": 0,
+            "per_flow_s": {
+              "n": 0
+            }
+          }
+        },
+        "sqli": {
+          "n": 32,
+          "n_observed": 32,
+          "detected_clone_or_above": 32,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 32,
+              "n": 32,
+              "rate": 1.0,
+              "ci95": [
+                0.8911188393206471,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 32,
+            "mean": 0.386959508061409,
+            "median": 0.37015676498413086,
+            "p95": 0.843762195110321,
+            "max": 0.900446891784668
+          },
+          "dpi_confirmed": 32,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 32,
+            "mean": 0.049794070422649384,
+            "median": 0.05421853065490723,
+            "p95": 0.07820849418640137,
+            "max": 0.07869648933410645
+          },
+          "dropped": 32,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 170,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.5817713141441345,
+              "median": 0.5749796628952026,
+              "p95": 0.8789615035057068,
+              "max": 0.900446891784668
+            },
+            "n_flows_dropped": 32,
+            "per_flow_s": {
+              "n": 32,
+              "mean": 0.386959508061409,
+              "median": 0.37015676498413086,
+              "p95": 0.843762195110321,
+              "max": 0.900446891784668
+            }
+          }
+        },
+        "syn_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 8,
+              "n": 64,
+              "rate": 0.125,
+              "ci95": [
+                0.05554279117960204,
+                0.23152630596600407
+              ]
+            },
+            "DPI-head": {
+              "k": 56,
+              "n": 64,
+              "rate": 0.875,
+              "ci95": [
+                0.7684736940339959,
+                0.944457208820398
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.510774701833725,
+            "median": 0.37473392486572266,
+            "p95": 0.9911204099655151,
+            "max": 0.9911637306213379
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.1687094047665596,
+            "median": 0.1740269660949707,
+            "p95": 0.19684537649154663,
+            "max": 0.19686436653137207
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 8,
+            "packets_dropped": 16,
+            "packets_seen": 72,
+            "dropped_share": 0.2222222222222222,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 1,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.38726159930229187,
+              "median": 0.2858790159225464,
+              "p95": 0.9488450050354004,
+              "max": 0.9911637306213379
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.3871631920337677,
+              "median": 0.2858593463897705,
+              "p95": 0.9911204099655151,
+              "max": 0.9911637306213379
+            }
+          }
+        }
+      },
+      "attack_packet_drops": {
+        "flows_with_dropped_packets": 32,
+        "packets_dropped": 64,
+        "packets_seen": 40264,
+        "dropped_share": 0.0015895092390224518,
+        "packets_delivered_after_drop": 0,
+        "flows_with_delivery_after_drop": 0
+      },
+      "attack_time_to_drop": {
+        "n_phases": 32,
+        "n_phases_dropped": 24,
+        "n_phases_drop_in_force_at_start": 4,
+        "per_phase_s": {
+          "n": 24,
+          "mean": 0.4327879150708516,
+          "median": 0.3804352283477783,
+          "p95": 0.9030216336250305,
+          "max": 0.9911637306213379
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.36398405730724337,
+          "median": 0.36555957794189453,
+          "p95": 0.9078574419021591,
+          "max": 0.9911637306213379
+        }
+      },
+      "detect_latency_s_by_trigger": {
+        "IF-pair": {
+          "n": 16,
+          "mean": 0.6016196757555008,
+          "median": 0.601418137550354,
+          "p95": 0.9889581203460693,
+          "max": 0.9889652729034424
+        },
+        "DPI-head": {
+          "n": 144,
+          "mean": 0.48911013536983067,
+          "median": 0.38116931915283203,
+          "p95": 1.120086455345153,
+          "max": 1.1429016590118408
+        }
+      },
+      "inspection": {
+        "forwarded_packets": 81254,
+        "cloned_packets": 2276,
+        "cloned_per_forwarded": 0.028010928692741282,
+        "inspection_reduction_packets": 0.9719890713072588,
+        "forwarded_bytes": 8585914,
+        "cloned_bytes": 222154,
+        "inspection_reduction_bytes": 0.9741257599365659,
+        "dropped_packets": 64,
+        "inspection_reduction_packets_incl_dropped": 0.9720111168498979,
+        "per_run_reduction_packets": [
+          0.9719890713072588
+        ],
+        "clones_by_reason": {
+          "head": {
+            "packets": 966,
+            "bytes": 86558,
+            "share_of_forwarded_packets": 0.011888645482068576,
+            "share_of_forwarded_bytes": 0.010081396109954049
+          },
+          "sample": {
+            "packets": 1246,
+            "bytes": 132076,
+            "share_of_forwarded_packets": 0.015334629679769611,
+            "share_of_forwarded_bytes": 0.015382870128911144
+          },
+          "level": {
+            "packets": 16,
+            "bytes": 864,
+            "share_of_forwarded_packets": 0.0001969133827257735,
+            "share_of_forwarded_bytes": 0.00010062993875783056
+          },
+          "hostpair": {
+            "packets": 48,
+            "bytes": 2656,
+            "share_of_forwarded_packets": 0.0005907401481773205,
+            "share_of_forwarded_bytes": 0.00030934388581110877
+          }
+        }
+      },
+      "drop_accounting": {
+        "switch_dropped_packets": 64,
+        "attributed_attack": 64,
+        "attributed_benign": 0,
+        "attributed_share": 1.0,
+        "switch_dropped_bytes": 3520
+      },
+      "capacity": {
+        "budget_pps": 2500,
+        "per_switch": {
+          "1": {
+            "max_pps": 1197.2352978317997,
+            "p99_pps": 1034.8891254302616,
+            "windows_over_budget": 0,
+            "n_windows": 247
+          },
+          "2": {
+            "max_pps": 1164.256362248787,
+            "p99_pps": 1065.3826458016244,
+            "windows_over_budget": 0,
+            "n_windows": 247
+          }
+        },
+        "max_pps": 1197.2352978317997,
+        "windows_over_budget": 0,
+        "dpi_kernel_received": 2276,
+        "dpi_kernel_drops": 0
+      },
+      "resources": {
+        "poll_total_ms": {
+          "n": 0
+        },
+        "poll_read_ms": {
+          "n": 0
+        },
+        "controller_cpu_pct": {
+          "n": 0
+        },
+        "controller_rss_mb": {
+          "n": 0
+        },
+        "dpi_cpu_pct": {
+          "n": 0
+        },
+        "dpi_rss_mb": {
+          "n": 0
+        }
+      }
+    },
+    "run_04": {
+      "n_flows": 186,
+      "overall": {
+        "tp": 160,
+        "fn": 8,
+        "fp": 3,
+        "tn": 15,
+        "tpr": 0.9523809523809523,
+        "tpr_ci95": [
+          0.9083298342350349,
+          0.979220179424047
+        ],
+        "fpr": 0.16666666666666666,
+        "fpr_ci95": [
+          0.035785083121574676,
+          0.41417749139477406
+        ],
+        "precision": 0.9815950920245399,
+        "precision_ci95": [
+          0.9471572937399285,
+          0.9961882634500796
+        ],
+        "f1": 0.9667673716012085
+      },
+      "benign": {
+        "n": 18,
+        "n_escalated_clone_or_above": 3,
+        "false_positives_by_trigger": {
+          "DPI-head": {
+            "k": 3,
+            "n": 18,
+            "rate": 0.16666666666666666,
+            "ci95": [
+              0.035785083121574676,
+              0.41417749139477406
+            ]
+          }
+        },
+        "n_dropped": 0,
+        "drop_rate": 0.0,
+        "packet_drops": {
+          "flows_with_dropped_packets": 0,
+          "packets_dropped": 0,
+          "packets_seen": 51,
+          "dropped_share": 0.0,
+          "packets_delivered_after_drop": 0,
+          "flows_with_delivery_after_drop": 0
+        }
+      },
+      "per_attack_class": {
+        "null_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 64,
+              "n": 64,
+              "rate": 1.0,
+              "ci95": [
+                0.9439909106133634,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.7490756325423717,
+            "median": 0.7745670080184937,
+            "p95": 1.053029727935791,
+            "max": 1.0530447959899902
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.18119969591498375,
+            "median": 0.1796170473098755,
+            "p95": 0.22313050031661988,
+            "max": 0.22336983680725098
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 24,
+            "packets_dropped": 48,
+            "packets_seen": 88,
+            "dropped_share": 0.5454545454545454,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 3,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.45668652653694153,
+              "median": 0.48913490772247314,
+              "p95": 0.9983310937881469,
+              "max": 1.0530447959899902
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.45666512846946716,
+              "median": 0.4891190528869629,
+              "p95": 1.053029727935791,
+              "max": 1.0530447959899902
+            }
+          }
+        },
+        "rate_spike": {
+          "n": 8,
+          "n_observed": 8,
+          "detected_clone_or_above": 0,
+          "detected_recall": 0.0,
+          "detected_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "recall_by_trigger": {},
+          "detect_latency_s": {
+            "n": 0
+          },
+          "dpi_confirmed": 0,
+          "dpi_confirmed_recall": 0.0,
+          "dpi_confirmed_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "dpi_latency_s": {
+            "n": 0
+          },
+          "dropped": 0,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 39997,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 0,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 0
+            },
+            "n_flows_dropped": 0,
+            "per_flow_s": {
+              "n": 0
+            }
+          }
+        },
+        "sqli": {
+          "n": 32,
+          "n_observed": 32,
+          "detected_clone_or_above": 32,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 32,
+              "n": 32,
+              "rate": 1.0,
+              "ci95": [
+                0.8911188393206471,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 32,
+            "mean": 0.48816491663455963,
+            "median": 0.5093181133270264,
+            "p95": 0.8628455996513367,
+            "max": 0.9233620166778564
+          },
+          "dpi_confirmed": 32,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 32,
+            "mean": 0.054061464965343475,
+            "median": 0.05414891242980957,
+            "p95": 0.0736156702041626,
+            "max": 0.08665347099304199
+          },
+          "dropped": 32,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 165,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 1,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.46661099791526794,
+              "median": 0.5588151216506958,
+              "p95": 0.8368673801422118,
+              "max": 0.8499608039855957
+            },
+            "n_flows_dropped": 32,
+            "per_flow_s": {
+              "n": 32,
+              "mean": 0.48816491663455963,
+              "median": 0.5093181133270264,
+              "p95": 0.8628455996513367,
+              "max": 0.9233620166778564
+            }
+          }
+        },
+        "syn_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 7,
+              "n": 64,
+              "rate": 0.109375,
+              "ci95": [
+                0.045121020187114856,
+                0.2124572259554024
+              ]
+            },
+            "DPI-head": {
+              "k": 57,
+              "n": 64,
+              "rate": 0.890625,
+              "ci95": [
+                0.7875427740445976,
+                0.9548789798128852
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.8098065704107285,
+            "median": 0.5569161176681519,
+            "p95": 2.929425227642059,
+            "max": 2.9294562339782715
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.4360096752643585,
+            "median": 0.19365501403808594,
+            "p95": 2.1513852953910826,
+            "max": 2.151416301727295
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 8,
+            "packets_dropped": 8,
+            "packets_seen": 72,
+            "dropped_share": 0.1111111111111111,
+            "packets_delivered_after_drop": 8,
+            "flows_with_delivery_after_drop": 8
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 1,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.44366273283958435,
+              "median": 0.520625114440918,
+              "p95": 0.6858640670776367,
+              "max": 0.7089266777038574
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.44362783059477806,
+              "median": 0.5205919742584229,
+              "p95": 0.7088818669319152,
+              "max": 0.7089266777038574
+            }
+          }
+        }
+      },
+      "attack_packet_drops": {
+        "flows_with_dropped_packets": 32,
+        "packets_dropped": 56,
+        "packets_seen": 40322,
+        "dropped_share": 0.0013888199990079856,
+        "packets_delivered_after_drop": 8,
+        "flows_with_delivery_after_drop": 8
+      },
+      "attack_time_to_drop": {
+        "n_phases": 32,
+        "n_phases_dropped": 24,
+        "n_phases_drop_in_force_at_start": 5,
+        "per_phase_s": {
+          "n": 24,
+          "mean": 0.4556534190972646,
+          "median": 0.5243765115737915,
+          "p95": 0.8897060632705688,
+          "max": 1.0530447959899902
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.45775016695261,
+          "median": 0.5093181133270264,
+          "p95": 0.9298450350761391,
+          "max": 1.0530447959899902
+        }
+      },
+      "detect_latency_s_by_trigger": {
+        "IF-pair": {
+          "n": 7,
+          "mean": 2.9294274875095914,
+          "median": 2.9294238090515137,
+          "p95": 2.929447650909424,
+          "max": 2.9294562339782715
+        },
+        "DPI-head": {
+          "n": 153,
+          "mean": 0.6201552020178901,
+          "median": 0.6001780033111572,
+          "p95": 1.0530229568481446,
+          "max": 2.9294469356536865
+        }
+      },
+      "inspection": {
+        "forwarded_packets": 81408,
+        "cloned_packets": 2308,
+        "cloned_per_forwarded": 0.028351022012578615,
+        "inspection_reduction_packets": 0.9716489779874213,
+        "forwarded_bytes": 8600626,
+        "cloned_bytes": 224306,
+        "inspection_reduction_bytes": 0.9739198053723066,
+        "dropped_packets": 56,
+        "inspection_reduction_packets_incl_dropped": 0.9716684670529313,
+        "per_run_reduction_packets": [
+          0.9716489779874213
+        ],
+        "clones_by_reason": {
+          "head": {
+            "packets": 1004,
+            "bytes": 88962,
+            "share_of_forwarded_packets": 0.012332940251572328,
+            "share_of_forwarded_bytes": 0.010343665682009659
+          },
+          "sample": {
+            "packets": 1248,
+            "bytes": 132288,
+            "share_of_forwarded_packets": 0.015330188679245283,
+            "share_of_forwarded_bytes": 0.015381205972681524
+          },
+          "level": {
+            "packets": 24,
+            "bytes": 1296,
+            "share_of_forwarded_packets": 0.00029481132075471697,
+            "share_of_forwarded_bytes": 0.00015068670582815715
+          },
+          "hostpair": {
+            "packets": 32,
+            "bytes": 1760,
+            "share_of_forwarded_packets": 0.00039308176100628933,
+            "share_of_forwarded_bytes": 0.00020463626717404058
+          }
+        }
+      },
+      "drop_accounting": {
+        "switch_dropped_packets": 56,
+        "attributed_attack": 56,
+        "attributed_benign": 0,
+        "attributed_share": 1.0,
+        "switch_dropped_bytes": 3056
+      },
+      "capacity": {
+        "budget_pps": 2500,
+        "per_switch": {
+          "1": {
+            "max_pps": 1147.6160858754915,
+            "p99_pps": 1045.7727081029875,
+            "windows_over_budget": 0,
+            "n_windows": 245
+          },
+          "2": {
+            "max_pps": 1181.2846215046973,
+            "p99_pps": 1064.0612842654516,
+            "windows_over_budget": 0,
+            "n_windows": 245
+          }
+        },
+        "max_pps": 1181.2846215046973,
+        "windows_over_budget": 0,
+        "dpi_kernel_received": 2308,
+        "dpi_kernel_drops": 0
+      },
+      "resources": {
+        "poll_total_ms": {
+          "n": 0
+        },
+        "poll_read_ms": {
+          "n": 0
+        },
+        "controller_cpu_pct": {
+          "n": 0
+        },
+        "controller_rss_mb": {
+          "n": 0
+        },
+        "dpi_cpu_pct": {
+          "n": 0
+        },
+        "dpi_rss_mb": {
+          "n": 0
+        }
+      }
+    },
+    "run_05": {
+      "n_flows": 186,
+      "overall": {
+        "tp": 160,
+        "fn": 8,
+        "fp": 4,
+        "tn": 14,
+        "tpr": 0.9523809523809523,
+        "tpr_ci95": [
+          0.9083298342350349,
+          0.979220179424047
+        ],
+        "fpr": 0.2222222222222222,
+        "fpr_ci95": [
+          0.0640920477176665,
+          0.4763727657364801
+        ],
+        "precision": 0.975609756097561,
+        "precision_ci95": [
+          0.9387311040425613,
+          0.9933153849140945
+        ],
+        "f1": 0.963855421686747
+      },
+      "benign": {
+        "n": 18,
+        "n_escalated_clone_or_above": 4,
+        "false_positives_by_trigger": {
+          "DPI-head": {
+            "k": 4,
+            "n": 18,
+            "rate": 0.2222222222222222,
+            "ci95": [
+              0.0640920477176665,
+              0.4763727657364801
+            ]
+          }
+        },
+        "n_dropped": 0,
+        "drop_rate": 0.0,
+        "packet_drops": {
+          "flows_with_dropped_packets": 0,
+          "packets_dropped": 0,
+          "packets_seen": 47,
+          "dropped_share": 0.0,
+          "packets_delivered_after_drop": 0,
+          "flows_with_delivery_after_drop": 0
+        }
+      },
+      "per_attack_class": {
+        "null_scan": {
+          "n": 64,
+          "n_observed": 64,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 64,
+              "n": 64,
+              "rate": 1.0,
+              "ci95": [
+                0.9439909106133634,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.5322421975433826,
+            "median": 0.5698418617248535,
+            "p95": 0.9019914984703064,
+            "max": 0.9020006656646729
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.17173722758889198,
+            "median": 0.17432379722595215,
+            "p95": 0.1977676510810852,
+            "max": 0.19786500930786133
+          },
+          "dropped": 64,
+          "packet_drops": {
+            "flows_with_dropped_packets": 24,
+            "packets_dropped": 48,
+            "packets_seen": 93,
+            "dropped_share": 0.5161290322580645,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 3,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.3110639750957489,
+              "median": 0.19822919368743896,
+              "p95": 0.8597869992256164,
+              "max": 0.9020006656646729
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.31102101132273674,
+              "median": 0.19820797443389893,
+              "p95": 0.9019914984703064,
+              "max": 0.9020006656646729
+            }
+          }
+        },
+        "rate_spike": {
+          "n": 8,
+          "n_observed": 8,
+          "detected_clone_or_above": 0,
+          "detected_recall": 0.0,
+          "detected_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "recall_by_trigger": {},
+          "detect_latency_s": {
+            "n": 0
+          },
+          "dpi_confirmed": 0,
+          "dpi_confirmed_recall": 0.0,
+          "dpi_confirmed_recall_ci95": [
+            0.0,
+            0.3694166475528192
+          ],
+          "dpi_latency_s": {
+            "n": 0
+          },
+          "dropped": 0,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 40000,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 0,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 0
+            },
+            "n_flows_dropped": 0,
+            "per_flow_s": {
+              "n": 0
+            }
+          }
+        },
+        "sqli": {
+          "n": 32,
+          "n_observed": 32,
+          "detected_clone_or_above": 32,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "DPI-head": {
+              "k": 32,
+              "n": 32,
+              "rate": 1.0,
+              "ci95": [
+                0.8911188393206471,
+                1.0
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 32,
+            "mean": 0.49734272062778473,
+            "median": 0.5692675113677979,
+            "p95": 0.9040703296661377,
+            "max": 0.9175126552581787
+          },
+          "dpi_confirmed": 32,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.8911188393206471,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 32,
+            "mean": 0.04813630133867264,
+            "median": 0.04911148548126221,
+            "p95": 0.05982547998428345,
+            "max": 0.07299518585205078
+          },
+          "dropped": 32,
+          "packet_drops": {
+            "flows_with_dropped_packets": 0,
+            "packets_dropped": 0,
+            "packets_seen": 172,
+            "dropped_share": 0.0,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 0,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.4010778069496155,
+              "median": 0.26871228218078613,
+              "p95": 0.8478484630584716,
+              "max": 0.9151854515075684
+            },
+            "n_flows_dropped": 32,
+            "per_flow_s": {
+              "n": 32,
+              "mean": 0.49734272062778473,
+              "median": 0.5692675113677979,
+              "p95": 0.9040703296661377,
+              "max": 0.9175126552581787
+            }
+          }
+        },
+        "syn_scan": {
+          "n": 64,
+          "n_observed": 63,
+          "detected_clone_or_above": 64,
+          "detected_recall": 1.0,
+          "detected_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "recall_by_trigger": {
+            "IF-pair": {
+              "k": 8,
+              "n": 64,
+              "rate": 0.125,
+              "ci95": [
+                0.05554279117960204,
+                0.23152630596600407
+              ]
+            },
+            "DPI-head": {
+              "k": 55,
+              "n": 64,
+              "rate": 0.859375,
+              "ci95": [
+                0.7497631643759881,
+                0.9336259283315737
+              ]
+            },
+            "DPI-level": {
+              "k": 1,
+              "n": 64,
+              "rate": 0.015625,
+              "ci95": [
+                0.00039551251405066395,
+                0.08401032643435369
+              ]
+            }
+          },
+          "detect_latency_s": {
+            "n": 64,
+            "mean": 0.8530650027096272,
+            "median": 0.6221843957901001,
+            "p95": 2.188771092891693,
+            "max": 2.188791036605835
+          },
+          "dpi_confirmed": 64,
+          "dpi_confirmed_recall": 1.0,
+          "dpi_confirmed_recall_ci95": [
+            0.9439909106133634,
+            1.0
+          ],
+          "dpi_latency_s": {
+            "n": 64,
+            "mean": 0.430266834795475,
+            "median": 0.1831299066543579,
+            "p95": 2.1658721804618835,
+            "max": 2.1658921241760254
+          },
+          "dropped": 63,
+          "packet_drops": {
+            "flows_with_dropped_packets": 16,
+            "packets_dropped": 32,
+            "packets_seen": 81,
+            "dropped_share": 0.3950617283950617,
+            "packets_delivered_after_drop": 0,
+            "flows_with_delivery_after_drop": 0
+          },
+          "time_to_drop": {
+            "n_phases": 8,
+            "n_phases_dropped": 8,
+            "n_phases_drop_in_force_at_start": 2,
+            "per_phase_s": {
+              "n": 8,
+              "mean": 0.49255865812301636,
+              "median": 0.4870171546936035,
+              "p95": 0.9907937288284302,
+              "max": 1.0005881786346436
+            },
+            "n_flows_dropped": 64,
+            "per_flow_s": {
+              "n": 64,
+              "mean": 0.4925372190773487,
+              "median": 0.48699355125427246,
+              "p95": 1.000568437576294,
+              "max": 1.0005881786346436
+            }
+          }
+        }
+      },
+      "attack_packet_drops": {
+        "flows_with_dropped_packets": 40,
+        "packets_dropped": 80,
+        "packets_seen": 40346,
+        "dropped_share": 0.001982848361671541,
+        "packets_delivered_after_drop": 0,
+        "flows_with_delivery_after_drop": 0
+      },
+      "attack_time_to_drop": {
+        "n_phases": 32,
+        "n_phases_dropped": 24,
+        "n_phases_drop_in_force_at_start": 5,
+        "per_phase_s": {
+          "n": 24,
+          "mean": 0.40156681338946026,
+          "median": 0.37378668785095215,
+          "p95": 0.9639912486076354,
+          "max": 1.0005881786346436
+        },
+        "n_flows_dropped": 160,
+        "per_flow_s": {
+          "n": 160,
+          "mean": 0.4208918362855911,
+          "median": 0.44426190853118896,
+          "p95": 0.9740016102790828,
+          "max": 1.0005881786346436
+        }
+      },
+      "detect_latency_s_by_trigger": {
+        "IF-pair": {
+          "n": 8,
+          "mean": 2.188771814107895,
+          "median": 2.1887701749801636,
+          "p95": 2.188786196708679,
+          "max": 2.188791036605835
+        },
+        "DPI-head": {
+          "n": 151,
+          "mean": 0.5733087978615666,
+          "median": 0.5488784313201904,
+          "p95": 0.9865797758102417,
+          "max": 1.0005881786346436
+        },
+        "DPI-level": {
+          "n": 1,
+          "mean": 0.4948248863220215,
+          "median": 0.4948248863220215,
+          "p95": 0.4948248863220215,
+          "max": 0.4948248863220215
+        }
+      },
+      "inspection": {
+        "forwarded_packets": 81360,
+        "cloned_packets": 2268,
+        "cloned_per_forwarded": 0.027876106194690265,
+        "inspection_reduction_packets": 0.9721238938053097,
+        "forwarded_bytes": 8598854,
+        "cloned_bytes": 222210,
+        "inspection_reduction_bytes": 0.9741581843347963,
+        "dropped_packets": 80,
+        "inspection_reduction_packets_incl_dropped": 0.9721512770137525,
+        "per_run_reduction_packets": [
+          0.9721238938053097
+        ],
+        "clones_by_reason": {
+          "head": {
+            "packets": 939,
+            "bytes": 85416,
+            "share_of_forwarded_packets": 0.011541297935103246,
+            "share_of_forwarded_bytes": 0.009933416708784682
+          },
+          "sample": {
+            "packets": 1248,
+            "bytes": 132288,
+            "share_of_forwarded_packets": 0.015339233038348082,
+            "share_of_forwarded_bytes": 0.015384375638893276
+          },
+          "level": {
+            "packets": 25,
+            "bytes": 1386,
+            "share_of_forwarded_packets": 0.00030727630285152407,
+            "share_of_forwarded_bytes": 0.00016118426943869497
+          },
+          "hostpair": {
+            "packets": 56,
+            "bytes": 3120,
+            "share_of_forwarded_packets": 0.0006882989183874139,
+            "share_of_forwarded_bytes": 0.0003628390480871056
+          }
+        }
+      },
+      "drop_accounting": {
+        "switch_dropped_packets": 80,
+        "attributed_attack": 80,
+        "attributed_benign": 0,
+        "attributed_share": 1.0,
+        "switch_dropped_bytes": 4448
+      },
+      "capacity": {
+        "budget_pps": 2500,
+        "per_switch": {
+          "1": {
+            "max_pps": 1046.0135171255108,
+            "p99_pps": 1039.7733335841374,
+            "windows_over_budget": 0,
+            "n_windows": 249
+          },
+          "2": {
+            "max_pps": 1078.0550040652442,
+            "p99_pps": 1050.9240417207668,
+            "windows_over_budget": 0,
+            "n_windows": 249
+          }
+        },
+        "max_pps": 1078.0550040652442,
+        "windows_over_budget": 0,
+        "dpi_kernel_received": 2268,
+        "dpi_kernel_drops": 0
+      },
+      "resources": {
+        "poll_total_ms": {
+          "n": 0
+        },
+        "poll_read_ms": {
+          "n": 0
+        },
+        "controller_cpu_pct": {
+          "n": 0
+        },
+        "controller_rss_mb": {
+          "n": 0
+        },
+        "dpi_cpu_pct": {
+          "n": 0
+        },
+        "dpi_rss_mb": {
+          "n": 0
+        }
+      }
+    }
+  }
+}

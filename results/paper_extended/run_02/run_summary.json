@@ -1,0 +1,17 @@
+{
+  "n_cycles": 8,
+  "seed": 987654321,
+  "ground_truth": {
+    "n_flows": 346,
+    "by_class": {
+      "benign": 18,
+      "slowloris": 80,
+      "rate_spike": 8,
+      "fin_scan": 64,
+      "sqli": 32,
+      "syn_scan": 64,
+      "null_scan": 64,
+      "ddos_flood": 16
+    }
+  }
+}

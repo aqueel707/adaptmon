@@ -1,0 +1,238 @@
+{
+  "seed": 1700158020,
+  "n_cycles": 8,
+  "head_clone_n": 3,
+  "rate_spike_pps": 1000,
+  "ddos_pps_per_source": 500,
+  "rate_spike_s": 5,
+  "warmup_s": 15,
+  "phase_gap_s": 1.5,
+  "sqli_gap_s": 0.1,
+  "nmap_max_rate": 500,
+  "schedule": {
+    "seed": 1700158020,
+    "warmup": {
+      "iperf_mbps": 2.89,
+      "http_interval": 1.5,
+      "http_seed": 1208630049
+    },
+    "cycles": [
+      {
+        "scan_ports": [
+          55,
+          74,
+          182,
+          302,
+          487,
+          558,
+          615,
+          685
+        ],
+        "order": [
+          "syn",
+          "null",
+          "spike",
+          "sqli"
+        ],
+        "benign_s": 7.1,
+        "iperf_mbps": 2.39,
+        "http_seed": 92060029,
+        "sqli_order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          109,
+          113,
+          348,
+          437,
+          603,
+          623,
+          728,
+          733
+        ],
+        "order": [
+          "sqli",
+          "syn",
+          "spike",
+          "null"
+        ],
+        "benign_s": 7.86,
+        "iperf_mbps": 2.78,
+        "http_seed": 1471259723,
+        "sqli_order": [
+          0,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "scan_ports": [
+          23,
+          342,
+          408,
+          455,
+          519,
+          524,
+          622,
+          920
+        ],
+        "order": [
+          "spike",
+          "syn",
+          "null",
+          "sqli"
+        ],
+        "benign_s": 6.01,
+        "iperf_mbps": 2.62,
+        "http_seed": 1893800466,
+        "sqli_order": [
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          204,
+          284,
+          512,
+          814,
+          825,
+          855,
+          921,
+          938
+        ],
+        "order": [
+          "sqli",
+          "syn",
+          "null",
+          "spike"
+        ],
+        "benign_s": 8.24,
+        "iperf_mbps": 2.39,
+        "http_seed": 2066117537,
+        "sqli_order": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "scan_ports": [
+          95,
+          203,
+          329,
+          429,
+          498,
+          744,
+          912,
+          920
+        ],
+        "order": [
+          "sqli",
+          "null",
+          "syn",
+          "spike"
+        ],
+        "benign_s": 9.04,
+        "iperf_mbps": 2.47,
+        "http_seed": 122448053,
+        "sqli_order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          96,
+          180,
+          406,
+          505,
+          645,
+          815,
+          837,
+          914
+        ],
+        "order": [
+          "sqli",
+          "null",
+          "syn",
+          "spike"
+        ],
+        "benign_s": 9.06,
+        "iperf_mbps": 1.41,
+        "http_seed": 1661914502,
+        "sqli_order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          35,
+          391,
+          425,
+          487,
+          542,
+          654,
+          812,
+          1012
+        ],
+        "order": [
+          "sqli",
+          "spike",
+          "syn",
+          "null"
+        ],
+        "benign_s": 6.07,
+        "iperf_mbps": 2.68,
+        "http_seed": 1206071455,
+        "sqli_order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scan_ports": [
+          465,
+          477,
+          518,
+          598,
+          825,
+          834,
+          948,
+          984
+        ],
+        "order": [
+          "syn",
+          "spike",
+          "sqli",
+          "null"
+        ],
+        "benign_s": 9.36,
+        "iperf_mbps": 1.7,
+        "http_seed": 1394047122,
+        "sqli_order": [
+          0,
+          3,
+          2,
+          1
+        ]
+      }
+    ]
+  }
+}

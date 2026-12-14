@@ -1,0 +1,29 @@
+{
+  "engine": {
+    "clones": 2268,
+    "short": 0,
+    "non_ip": 0,
+    "tcp": 924,
+    "udp": 1296,
+    "other_l4": 48,
+    "http_payload_pkts": 82,
+    "confirmed": 280,
+    "clones_by_reason": {
+      "4": 939,
+      "3": 56,
+      "2": 1248,
+      "1": 25
+    }
+  },
+  "sockets": {
+    "am_s1dpi": {
+      "kernel_received": 1174,
+      "kernel_drops": 0
+    },
+    "am_s2dpi": {
+      "kernel_received": 1094,
+      "kernel_drops": 0
+    }
+  },
+  "runtime_s": 249.75146007537842
+}
